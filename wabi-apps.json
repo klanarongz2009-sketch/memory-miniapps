@@ -10,10 +10,10 @@
  "owner_profile": {
   "owner": "klanarongz2009-sketch",
   "built_by": "wabi",
-  "lang": "th",
+  "lang": "en",
   "theme": "dark",
   "emoji": false,
-  "text_style": "Thai by default; keep technical terms, code and interface labels as written; neutral, direct; no small talk",
+  "text_style": "English by default; keep technical terms, code and interface labels as written; neutral, direct; no small talk",
   "footer": "{id} | built by {ai} | {created}",
   "derived_from": [
    "SOUL: Thai default; technical terms, code and interface labels kept as written",
