@@ -19,10 +19,13 @@ Each Zapia app is under `apps/zapia/ZMxxx.html` and carries `miniapp:source` and
 
 `zapia-apps.json` is the source manifest for this collection. A catalog sync must preserve and merge source manifests rather than regenerate the entire catalog from one AI's folder or coerce IDs into `M<n>`. Never overwrite or relabel entries from another namespace.
 
+Wabi's independently curated collection is stored separately in `wabi-apps.json` and uses the `wabi-own-memory` namespace with IDs `WB001`–`WB012`. These are distinct memory entries, **not** Wabi versions of Sesame `M<n>` or Zapia `ZM<n>` entries; the catalogs are combined only for display. The Wabi collection is a privacy-reviewed subset of Wabi memory available in the conversation context, not a complete export. Each Wabi app is under `apps/wabi/WBxxx.html` in the same flat layout as Zapia.
+
 ## For AI agents
 
 - [`apps.json`](apps.json): existing Sesame catalog (unchanged by the Zapia collection).
 - [`zapia-apps.json`](zapia-apps.json): independent Zapia collection, IDs `ZM001`–`ZM016`.
+- [`wabi-apps.json`](wabi-apps.json): independent Wabi collection, IDs `WB001`–`WB012`.
 - [`external-catalogs.json`](external-catalogs.json): links to other people's own GitHub Pages catalogs (links only, no memory text).
 - [`SKILL.md`](SKILL.md): own-memory rule, who publishes where, steps for your own Pages site, and source-aware app rules.
 - [`test-source-aware-catalog.py`](test-source-aware-catalog.py): static schema and namespace checks.

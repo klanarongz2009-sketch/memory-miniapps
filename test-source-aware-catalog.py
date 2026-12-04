@@ -21,7 +21,7 @@ class SourceAwareCatalogTests(unittest.TestCase):
   self.assertTrue(zapia_ids.isdisjoint(base_ids))
   self.assertFalse(any(a.get("source")==d["source_id_namespace"] for a in base["apps"]))
   ui=(ROOT/"index.html").read_text(); self.assertIn("sourceOf(a)+'::'+a.id",ui)
-  self.assertIn("manifestFiles=['apps.json','zapia-apps.json']",ui)
+  self.assertIn("manifestFiles=['apps.json','zapia-apps.json','wabi-apps.json']",ui)
 
  def test_app_storage_failure_is_visible_and_reset_clears_ui_first(self):
   for i in range(1,17):
@@ -47,5 +47,45 @@ class SourceAwareCatalogTests(unittest.TestCase):
   self.assertIn("Promise.all(manifestFiles.map(loadManifest))",ui)
   self.assertIn("Showing the sources that loaded successfully.",ui)
   self.assertIn("No source manifests could be loaded.",ui)
+
+ def test_wabi_manifest_namespace_and_routes(self):
+  d=json.loads((ROOT/"wabi-apps.json").read_text())
+  self.assertEqual(d["source_id_namespace"],"wabi-own-memory")
+  self.assertEqual(d["count"],12); self.assertEqual(len(d["apps"]),12)
+  self.assertEqual(d["ai"],"wabi"); self.assertEqual(d["live_count"],12)
+  self.assertEqual(d["owner_profile"]["built_by"],"wabi"); self.assertEqual(d["owner_profile"]["lang"],"th")
+  ids=[a["id"] for a in d["apps"]]; self.assertEqual(len(ids),len(set(ids)))
+  self.assertEqual(ids,[f"WB{i:03d}" for i in range(1,13)])
+  for a in d["apps"]:
+   self.assertEqual(a["source"],d["source_id_namespace"]); self.assertEqual(a["source_id"],a["id"])
+   self.assertEqual(a["ai"],"wabi"); self.assertTrue(a["generalized"]); self.assertFalse(a["retired"])
+   p=ROOT/a["path"]; self.assertTrue(p.is_file(),str(p))
+   html=p.read_text()
+   self.assertIn(f'<html lang="th">',html)
+   self.assertIn(f'<meta name="miniapp:id" content="{a["id"]}">',html)
+   self.assertIn(f'<meta name="miniapp:source" content="{a["source"]}">',html)
+   self.assertIn(f'<meta name="miniapp:source-id" content="{a["source_id"]}">',html)
+   self.assertIn(a["text"],html)
+   self.assertIn(f'{a["id"]} | built by wabi |', html)
+ def test_wabi_namespace_not_sesame_or_zapia(self):
+  d=json.loads((ROOT/"wabi-apps.json").read_text()); base=json.loads((ROOT/"apps.json").read_text()); zapia=json.loads((ROOT/"zapia-apps.json").read_text())
+  wabi_ids={a["id"] for a in d["apps"]}; base_ids={a["id"] for a in base["apps"]}; zapia_ids={a["id"] for a in zapia["apps"]}
+  self.assertTrue(all(x.startswith("WB") for x in wabi_ids))
+  self.assertTrue(wabi_ids.isdisjoint(base_ids)); self.assertTrue(wabi_ids.isdisjoint(zapia_ids))
+  self.assertFalse(any(a.get("source")==d["source_id_namespace"] for a in base["apps"]))
+  ui=(ROOT/"index.html").read_text(); self.assertIn("wabi-own-memory",ui)
+ def test_wabi_storage_failure_is_visible_and_reset_clears_ui_first(self):
+  for i in range(1,13):
+   h=(ROOT/f"apps/wabi/WB{i:03}.html").read_text()
+   self.assertIn("เบราว์เซอร์ไม่สามารถใช้พื้นที่เก็บข้อมูลได้",h)
+   self.assertIn("ยังไม่บันทึก: เบราว์เซอร์ไม่สามารถใช้พื้นที่เก็บข้อมูล หรือพื้นที่เต็ม",h)
+   self.assertIn("รีเซ็ตบนหน้านี้แล้ว แต่ไม่สามารถล้างข้อมูลที่บันทึกไว้ได้",h)
+   self.assertLess(h.index("boxes.forEach(b=>b.checked=false);note.value='';const progress=progressText()"),h.index("localStorage.removeItem(key)"))
+ def test_wabi_memory_dom_ids_are_unique(self):
+  for i in range(1,13):
+   h=(ROOT/f"apps/wabi/WB{i:03}.html").read_text()
+   self.assertIn('<p id="memory-text">',h)
+   self.assertIn('<script type="application/json" id="memory">',h)
+   self.assertEqual(h.count('id="memory"'),1)
 
 if __name__=="__main__": unittest.main()
