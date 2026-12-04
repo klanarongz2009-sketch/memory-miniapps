@@ -51,11 +51,11 @@ class SourceAwareCatalogTests(unittest.TestCase):
  def test_wabi_manifest_namespace_and_routes(self):
   d=json.loads((ROOT/"wabi-apps.json").read_text())
   self.assertEqual(d["source_id_namespace"],"wabi-own-memory")
-  self.assertEqual(d["count"],12); self.assertEqual(len(d["apps"]),12)
-  self.assertEqual(d["ai"],"wabi"); self.assertEqual(d["live_count"],12)
+  self.assertEqual(d["count"],20); self.assertEqual(len(d["apps"]),20)
+  self.assertEqual(d["ai"],"wabi"); self.assertEqual(d["live_count"],20)
   self.assertEqual(d["owner_profile"]["built_by"],"wabi"); self.assertEqual(d["owner_profile"]["lang"],"th")
   ids=[a["id"] for a in d["apps"]]; self.assertEqual(len(ids),len(set(ids)))
-  self.assertEqual(ids,[f"WB{i:03d}" for i in range(1,13)])
+  self.assertEqual(ids,[f"WB{i:03d}" for i in range(1,21)])
   for a in d["apps"]:
    self.assertEqual(a["source"],d["source_id_namespace"]); self.assertEqual(a["source_id"],a["id"])
    self.assertEqual(a["ai"],"wabi"); self.assertTrue(a["generalized"]); self.assertFalse(a["retired"])
@@ -75,14 +75,14 @@ class SourceAwareCatalogTests(unittest.TestCase):
   self.assertFalse(any(a.get("source")==d["source_id_namespace"] for a in base["apps"]))
   ui=(ROOT/"index.html").read_text(); self.assertIn("wabi-own-memory",ui)
  def test_wabi_storage_failure_is_visible_and_reset_clears_ui_first(self):
-  for i in range(1,13):
+  for i in range(1,21):
    h=(ROOT/f"apps/wabi/WB{i:03}.html").read_text()
    self.assertIn("เบราว์เซอร์ไม่สามารถใช้พื้นที่เก็บข้อมูลได้",h)
    self.assertIn("ยังไม่บันทึก: เบราว์เซอร์ไม่สามารถใช้พื้นที่เก็บข้อมูล หรือพื้นที่เต็ม",h)
    self.assertIn("รีเซ็ตบนหน้านี้แล้ว แต่ไม่สามารถล้างข้อมูลที่บันทึกไว้ได้",h)
    self.assertLess(h.index("boxes.forEach(b=>b.checked=false);note.value='';const progress=progressText()"),h.index("localStorage.removeItem(key)"))
  def test_wabi_memory_dom_ids_are_unique(self):
-  for i in range(1,13):
+  for i in range(1,21):
    h=(ROOT/f"apps/wabi/WB{i:03}.html").read_text()
    self.assertIn('<p id="memory-text">',h)
    self.assertIn('<script type="application/json" id="memory">',h)
