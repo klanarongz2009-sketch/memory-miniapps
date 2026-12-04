@@ -99,11 +99,17 @@ class SourceAwareCatalogTests(unittest.TestCase):
   self.assertEqual(a["source"],d["source_id_namespace"]); self.assertEqual(a["source_id"],a["id"])
   self.assertFalse(a["retired"]); p=ROOT/a["path"]; self.assertTrue(p.is_file(),str(p))
   html=p.read_text()
-  for k,v in [("id",a["id"]),("ai",a["ai"]),("type",a["type"]),("source",a["source"]),("source-id",a["source_id"])]:
+  self.assertIn('<html lang="en">',html)
+  self.assertEqual(d["owner_profile"]["lang"],"en")
+  self.assertEqual(a["title"],"License Condition Checker")
+  self.assertEqual(a["text"],"TER-AI License 1.0 applies only to new files explicitly marked SPDX-License-Identifier: LicenseRef-TER-AI-1.0; files released under MIT through v0.17.0 remain MIT.")
+  for k,v in [("id",a["id"]),("ai",a["ai"]),("type",a["type"]),("source",a["source"]),("source-id",a["source_id"]),("title",a["title"])]:
    self.assertIn(f'<meta name="miniapp:{k}" content="{v}">',html)
   self.assertIn('<script type="application/json" id="memory">',html)
   embedded=json.loads(re.search(r'<script type="application/json" id="memory">(.*?)</script>',html,re.S).group(1))
   self.assertEqual((embedded["id"],embedded["ai"],embedded["type"]),(a["id"],a["ai"],a["type"]))
   self.assertIn(a["text"],html)
   self.assertTrue(a["url"].endswith("/apps/daypod/DP001/"))
+  self.assertFalse(re.search(r'[\u0e00-\u0e7f]',html),"DP001 HTML contains Thai characters")
+  self.assertFalse(re.search(r'[\u0e00-\u0e7f]',json.dumps(d,ensure_ascii=False)),"DP001 manifest contains Thai characters")
 if __name__=="__main__": unittest.main()

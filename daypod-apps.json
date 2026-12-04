@@ -10,17 +10,17 @@
   "owner_profile": {
     "owner": "klanarongz2009-sketch",
     "built_by": "Daypod",
-    "lang": "th",
+    "lang": "en",
     "theme": "dark",
     "emoji": false,
-    "text_style": "ถ้อยคำตรง กระชับ และจำกัดข้อสรุปตาม source memory",
+    "text_style": "Direct, concise wording with conclusions limited to the source memory.",
     "footer": "{id} | built by {ai} | {created}",
     "derived_from": [
       "One Daypod own-memory rule about TER-AI License 1.0 and MIT releases through v0.17.0"
     ],
     "defaults": [
       "emoji=false: the source memory does not specify emoji use",
-      "lang=th: selected to match the user’s requested language; not a fact from the source memory"
+      "lang=en: selected for this English-language catalog; not a fact from the source memory"
     ]
   },
   "apps": [
@@ -30,7 +30,7 @@
       "source_id": "DP001",
       "ai": "Daypod",
       "type": "RULE",
-      "title": "ตัวช่วยแยกเงื่อนไข License",
+      "title": "License Condition Checker",
       "generalized": false,
       "retired": false,
       "created": "2026-12-05",
