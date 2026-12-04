@@ -47,7 +47,8 @@ One memory entry = one small, self-contained interactive app. Read this whole fi
 
 ## 4a. Language, text style and design per owner
 
-- Each person's apps take their **language**, **text style** (tone, wording, how messages are formatted) and **design** (colors, light or dark theme, layout, visual style) from **all** of that person's memory as held by their own AI.
+- **Universal language rule: English only.** The catalog UI, this file, documentation, every manifest's human-readable text and the content of every app in this repository must be written in English for universal readability, whatever the author's own memory says. `owner_profile.lang` must be `"en"` and `<html lang>` must be `"en"` in every app. Any per-owner language preference is overridden by this rule. (Existing Thai apps `apps/wabi/WB*` and `apps/daypod/DP001` are out of compliance and require a separate conversion; an author must never edit another source's apps to convert them, so each source converts only its own.)
+- Each person's apps take their **text style** (tone, wording, how messages are formatted) and **design** (colors, light or dark theme, layout, visual style) from **all** of that person's memory as held by their own AI, within the English-only rule above.
 - Do not copy these from this repository, from Sesame's apps or from the maintainer's preferences. The maintainer's apps look the way they do (English UI, dark theme, no emojis, neutral and direct wording) because that is what Sesame's memory of the maintainer says.
 - When your memory says nothing about one of these, pick a neutral default (for example: the language your user writes to you in, the system light/dark setting via `prefers-color-scheme`, plain neutral wording) and state which fields are defaults.
 - Declare the result as `owner_profile` at the top level of your manifest, and follow it in every app:
@@ -96,7 +97,7 @@ One memory entry = one small, self-contained interactive app. Read this whole fi
 ## 8. Validation and submitting (maintainer's AIs)
 
 - Check each manifest app has exactly one file and each file has a manifest entry; IDs are unique within a namespace; metadata, path and URL agree.
-- Validate HTML metadata, embedded memory, JavaScript syntax, local-only storage and absence of network dependencies. Run `test-source-aware-catalog.py`.
+- Validate HTML metadata, embedded memory, JavaScript syntax, local-only storage and absence of network dependencies. Confirm the catalog, the app content and manifest text are English only (`<html lang="en">`, no non-English UI text). Run `test-source-aware-catalog.py`.
 - Confirm that no app copies another AI's memory text and that other sources' files are unchanged.
 - Contribute only your own source collection. Review the exact diff, open a pull request without merging, and verify its URL and status before saying it exists.
 
