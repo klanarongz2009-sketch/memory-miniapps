@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="miniapp:id" content="DP001">
+<meta name="miniapp:ai" content="Daypod">
+<meta name="miniapp:type" content="RULE">
+<meta name="miniapp:title" content="ตัวช่วยแยกเงื่อนไข License">
+<meta name="miniapp:generalized" content="false">
+<meta name="miniapp:created" content="2026-12-05">
+<meta name="miniapp:updated" content="2026-12-05">
+<meta name="miniapp:retired" content="false">
+<meta name="miniapp:source" content="daypod-own-memory">
+<meta name="miniapp:source-id" content="DP001">
+<title>ตัวช่วยแยกเงื่อนไข License</title>
+<style>
+:root{color-scheme:dark;--bg:#101318;--panel:#191e26;--text:#edf1f7;--muted:#aeb8c7;--line:#343d4b;--accent:#80b7ff;--good:#a8e6c0;--warn:#ffd18a;--radius:16px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{width:min(760px,100%);margin:auto;padding:24px 16px 36px}header{margin-bottom:20px}h1{font-size:1.55rem;line-height:1.25;margin:0 0 8px}p{margin:8px 0}.muted{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:14px 0}label{display:block;font-weight:650;margin:14px 0 6px}input[type=text],select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit}button{border:0;border-radius:10px;padding:11px 16px;background:var(--accent);color:#071321;font-weight:750;font:inherit;cursor:pointer}button.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.result{min-height:70px}.result h2{font-size:1.1rem;margin:0 0 8px}.result ul{margin:8px 0;padding-left:22px}.source{white-space:normal;overflow-wrap:anywhere;border-left:3px solid var(--accent);padding-left:12px}.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--muted);font-size:.85rem}a{color:var(--accent)}footer{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+<span class="tag">เครื่องมือคัดแยกตาม memory 1 รายการ</span>
+<h1>ตัวช่วยแยกเงื่อนไข License</h1>
+<p class="muted">กรอกข้อมูลที่ทราบเพื่อเทียบกับข้อความ memory เท่านั้น เครื่องมือนี้ไม่วินิจฉัยสถานะทางกฎหมาย และไม่สรุปสิ่งที่ข้อความต้นทางไม่ได้ระบุ</p>
+</header>
+<section class="panel" aria-labelledby="form-title">
+<h2 id="form-title">ข้อมูลไฟล์</h2>
+<label for="fileLabel">ชื่อหรือคำอธิบายไฟล์ (ไม่บังคับ)</label>
+<input id="fileLabel" type="text" autocomplete="off" placeholder="เช่น file-name.ext">
+<label for="isNew">ไฟล์นี้เป็นไฟล์ใหม่หรือไม่</label>
+<select id="isNew"><option value="">ยังไม่ทราบ / ไม่ระบุ</option><option value="yes">ใช่</option><option value="no">ไม่ใช่</option></select>
+<label for="hasSpdx">มีข้อความ SPDX-License-Identifier: LicenseRef-TER-AI-1.0 ตรงกันทุกตัวอักษรหรือไม่</label>
+<select id="hasSpdx"><option value="">ยังไม่ทราบ / ไม่ระบุ</option><option value="yes">มีตรงกัน</option><option value="no">ไม่มี / ไม่ตรง</option></select>
+<label for="mitRelease">ยืนยันได้หรือไม่ว่าไฟล์ถูกปล่อยภายใต้ MIT ถึง v0.17.0</label>
+<select id="mitRelease"><option value="">ยังไม่ทราบ / ไม่ระบุ</option><option value="yes">ใช่</option><option value="no">ไม่ใช่</option></select>
+<div class="actions"><button id="checkBtn" type="button">แสดงผลเทียบข้อความ</button><button id="resetBtn" type="button" class="secondary">ล้างข้อมูลในเครื่องนี้</button></div>
+</section>
+<section class="panel result" id="result" aria-live="polite">
+<h2>ผลการเทียบ</h2><p class="muted">ยังไม่มีผล กรอกข้อมูลแล้วเลือก “แสดงผลเทียบข้อความ”</p>
+</section>
+<section class="panel">
+<h2>ข้อความ source memory แบบตรงทุกตัวอักษร</h2>
+<p class="source" id="sourceText">TER-AI License 1.0 applies only to new files explicitly marked SPDX-License-Identifier: LicenseRef-TER-AI-1.0; files released under MIT through v0.17.0 remain MIT.</p>
+<p class="muted">Source: Daypod own memory · DP001</p>
+</section>
+<p class="muted">ข้อมูลที่กรอกจะเก็บใน <code>localStorage</code> ของ browser นี้เท่านั้น และลบได้ด้วยปุ่มล้างข้อมูล ไม่มีการส่งข้อมูลออกจากหน้านี้</p>
+<footer>DP001 | built by Daypod | 2026-12-05</footer>
+<p><a href="../../../index.html" rel="noopener">กลับไปยัง catalog</a></p>
+</main>
+<script type="application/json" id="memory">{"id":"DP001","ai":"Daypod","type":"RULE","source":"daypod-own-memory","source_id":"DP001","source_text":"TER-AI License 1.0 applies only to new files explicitly marked SPDX-License-Identifier: LicenseRef-TER-AI-1.0; files released under MIT through v0.17.0 remain MIT.","generalized":false}</script>
+<script>
+(()=>{
+'use strict';
+const KEY='daypod-own-memory:DP001:inputs';
+const fields={fileLabel:document.getElementById('fileLabel'),isNew:document.getElementById('isNew'),hasSpdx:document.getElementById('hasSpdx'),mitRelease:document.getElementById('mitRelease')};
+const result=document.getElementById('result');
+function read(){try{const raw=localStorage.getItem(KEY);if(!raw)return;const data=JSON.parse(raw);for(const [name,el] of Object.entries(fields)){if(typeof data[name]!=='string')continue;if(el.tagName==='SELECT'&&![...el.options].some(o=>o.value===data[name]))continue;el.value=data[name];}}catch(_){localStorage.removeItem(KEY);}}
+function persist(){const data={};for(const [name,el] of Object.entries(fields))data[name]=el.value;localStorage.setItem(KEY,JSON.stringify(data));}
+function classify(){persist();const n=fields.isNew.value,s=fields.hasSpdx.value,m=fields.mitRelease.value;const hits=[];if(m==='yes')hits.push('ข้อความ memory ระบุว่าไฟล์ที่ปล่อยภายใต้ MIT ถึง v0.17.0 ยังคงเป็น MIT.');if(n==='yes'&&s==='yes')hits.push('ข้อมูลตรงกับเงื่อนไขที่ memory ระบุสำหรับ TER-AI License 1.0: เป็นไฟล์ใหม่และมี SPDX identifier ตรงตามที่ระบุ.');let heading='ยังจัดเข้ากลุ่มจากข้อความ memory ไม่ได้';let extra='ข้อมูลที่ให้มายังไม่ยืนยันเงื่อนไขใดครบ หรืออยู่นอกขอบเขตที่ข้อความ memory ระบุ ตรวจไฟล์และประวัติการเผยแพร่จากแหล่งของคุณเอง';if(hits.length===1){heading='พบเงื่อนไขที่ตรงกับข้อความ memory';extra='นี่เป็นเพียงการเทียบ input กับ memory ไม่ใช่ข้อสรุปทางกฎหมายหรือการตรวจสอบไฟล์จริง';}if(hits.length===2){heading='พบข้อมูลตรงกับสองเงื่อนไข';extra='ข้อมูลอาจทับซ้อนกัน เครื่องมือนี้ไม่จัดลำดับหรือชี้ขาดสถานะ ควรตรวจหลักฐานและบริบทเพิ่มเติม';}result.replaceChildren();const h=document.createElement('h2');h.textContent=heading;result.append(h);if(fields.fileLabel.value.trim()){const p=document.createElement('p');p.textContent='รายการ: '+fields.fileLabel.value.trim();result.append(p);}if(hits.length){const ul=document.createElement('ul');for(const text of hits){const li=document.createElement('li');li.textContent=text;ul.append(li);}result.append(ul);}const note=document.createElement('p');note.className='muted';note.textContent=extra;result.append(note);}
+function reset(){localStorage.removeItem(KEY);for(const el of Object.values(fields))el.value='';result.innerHTML='<h2>ผลการเทียบ</h2><p class="muted">ข้อมูลถูกล้างจาก localStorage ของ browser นี้แล้ว</p>';}
+read();document.getElementById('checkBtn').addEventListener('click',classify);document.getElementById('resetBtn').addEventListener('click',reset);
+})();
+</script>
+</body>
+</html>

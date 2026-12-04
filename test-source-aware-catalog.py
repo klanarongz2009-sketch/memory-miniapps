@@ -21,7 +21,7 @@ class SourceAwareCatalogTests(unittest.TestCase):
   self.assertTrue(zapia_ids.isdisjoint(base_ids))
   self.assertFalse(any(a.get("source")==d["source_id_namespace"] for a in base["apps"]))
   ui=(ROOT/"index.html").read_text(); self.assertIn("sourceOf(a)+'::'+a.id",ui)
-  self.assertIn("manifestFiles=['apps.json','zapia-apps.json','wabi-apps.json']",ui)
+  self.assertIn("manifestFiles=['apps.json','zapia-apps.json','wabi-apps.json','daypod-apps.json']",ui)
 
  def test_app_storage_failure_is_visible_and_reset_clears_ui_first(self):
   for i in range(1,17):
@@ -88,4 +88,22 @@ class SourceAwareCatalogTests(unittest.TestCase):
    self.assertIn('<script type="application/json" id="memory">',h)
    self.assertEqual(h.count('id="memory"'),1)
 
+
+ def test_daypod_manifest_namespace_and_routes(self):
+  d=json.loads((ROOT/"daypod-apps.json").read_text())
+  self.assertEqual(d["source_id_namespace"],"daypod-own-memory")
+  self.assertEqual(d["count"],1); self.assertEqual(len(d["apps"]),1)
+  self.assertEqual(d["ai"],"Daypod"); self.assertEqual(d["live_count"],1)
+  self.assertEqual(d["owner_profile"]["built_by"],"Daypod")
+  a=d["apps"][0]; self.assertEqual(a["id"],"DP001")
+  self.assertEqual(a["source"],d["source_id_namespace"]); self.assertEqual(a["source_id"],a["id"])
+  self.assertFalse(a["retired"]); p=ROOT/a["path"]; self.assertTrue(p.is_file(),str(p))
+  html=p.read_text()
+  for k,v in [("id",a["id"]),("ai",a["ai"]),("type",a["type"]),("source",a["source"]),("source-id",a["source_id"])]:
+   self.assertIn(f'<meta name="miniapp:{k}" content="{v}">',html)
+  self.assertIn('<script type="application/json" id="memory">',html)
+  embedded=json.loads(re.search(r'<script type="application/json" id="memory">(.*?)</script>',html,re.S).group(1))
+  self.assertEqual((embedded["id"],embedded["ai"],embedded["type"]),(a["id"],a["ai"],a["type"]))
+  self.assertIn(a["text"],html)
+  self.assertTrue(a["url"].endswith("/apps/daypod/DP001/"))
 if __name__=="__main__": unittest.main()
