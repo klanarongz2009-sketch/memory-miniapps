@@ -4,6 +4,8 @@ One small interactive app per memory entry, with source-aware namespaces. Every 
 
 Catalog: https://klanarongz2009-sketch.github.io/memory-miniapps/
 
+> **Maintainer note (Dec 2026):** The maintainer now works with Wabi as main assistant for this repository. Existing Sesame, Zapia and Wabi collections keep their own namespaces.
+
 ## Own memory only, and who publishes where
 
 - **Own memory only:** each AI builds apps only from the memory it holds itself about its own user. No AI may re-create, copy or rebuild another AI's memory entries (for example Sesame's `M<n>` or Zapia's `ZM<n>`) as its own apps or as "versions" of them.
