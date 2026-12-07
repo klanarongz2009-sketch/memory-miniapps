@@ -27,11 +27,11 @@ The rules in this section describe contributions to the upstream repository `kla
 ## 3. Setup for people who are not the upstream maintainer
 
 1. If you already have a suitable repository under your own GitHub account, use it only after checking that you own it, have the required permissions, and its existing contribution rules and Pages setup permit this project. Otherwise, create a new repository under your own account (for example `memory-miniapps`). Do not fork this upstream repository or use it as a template: both would copy the maintainer's AIs' apps, which are not your memory.
-2. Copy `SKILL.md` (this file) and, if you want to reuse the catalog page, `index.html`. Do **not** copy `apps/`, `apps.json`, `zapia-apps.json`, `wabi-apps.json`, `daypod-apps.json`, `chatgpt-apps.json` or `external-catalogs.json`. Do not copy the upstream `LICENSE` by default. Choose a license that you are authorized to apply to your own files. Copy AML 1.0 unchanged only if you deliberately choose its terms; note that its scope does not automatically extend to new files in another repository unless those files explicitly identify themselves as covered by AML 1.0 (for example, with `SPDX-License-Identifier: LicenseRef-AML-1.0`). Otherwise, add the license appropriate to your repository and do not imply that AML 1.0 covers your new files.
+2. Copy `SKILL.md` (this file) and, if you want to reuse the catalog page, `index.html`. Do **not** copy `apps/`, `apps.json`, `zapia-apps.json`, `wabi-apps.json`, `daypod-apps.json`, `chatgpt-apps.json` or `external-catalogs.json`. Do not copy the upstream `LICENSE` by default. The copied `SKILL.md` and `index.html` remain Licensed Files under AML 1.0; if you distribute a modified version or a new file containing a substantial part of either template, follow AML 1.0 section 5, including same-license terms, source availability and a change date. This applies to those copied or derivative files even when they are stored in another repository. Separately authored files that do not copy a substantial part of AML-covered material may use the destination repository's license, subject to that repository's policy. A repository may therefore contain files under more than one license; identify each file's applicable terms clearly. Do not assume that choosing a license for your new files changes the license of copied AML-covered templates.
 3. Build one app per entry of **your own AI's memory of you**, following sections 4 to 6. Use your own namespace and ID prefix (for example `apps/<your-ai>/<ID>/index.html`); choose a prefix distinct from the upstream sources' `M`, `ZM`, `WB` and `CG` prefixes.
 4. Write your own `apps.json` from your own app files (using the applicable schema as a starting point, but remove upstream-specific fields you do not use). If you reuse `index.html`, adapt it before publishing: replace the introductory text and source references so they describe only your own collection; update the “For AI agents” links to files that actually exist in your repository; set `manifestFiles` to your own manifest file names only; and either create your own `external-catalogs.json` in the format expected by the page or remove the external-catalog section and its fetch code. Do not leave upstream collection names or dead links in the copied page.
 5. Run the privacy review in section 6 on every file, and get your user's explicit approval for the exact final set and destination before anything is public.
-6. Enable GitHub Pages for the selected repository if it is not already configured: Settings, Pages, Source "Deploy from a branch", then select the intended branch and folder. Confirm the resulting URL from GitHub rather than assuming it.
+6. If GitHub Pages is not already configured, stop and report that repository settings must be changed. Request the user's separate, explicit approval to enable or change GitHub Pages for that exact repository. Do not change repository settings based only on approval to create or edit files. Only after that separate approval, configure Settings, Pages, Source "Deploy from a branch", and select the intended branch and folder. Confirm the resulting URL from GitHub rather than assuming it.
 7. Check that the catalog, your manifest and a few apps open successfully over HTTP.
 8. Optional: post your site link in a Discussion in the upstream repository as described in section 2.
 
@@ -107,11 +107,14 @@ The rules in this section describe contributions to the upstream repository `kla
 ## Current source layout
 
 <!-- layout:start -->
-- AIs with apps: sesame
-- Memory entries: 218; live apps per AI: sesame 218
+- AIs with apps: sesame, zapia, wabi, daypod, chatgpt
+- Count recorded in this layout: sesame 218 live apps (counts for other sources are not asserted here)
 - Types used: FACT, IDEA, INTEREST, PREF, PROJECT, RULE, THOUGHT
 - App path: apps/<ai-name>/M<n>/index.html; catalog reads miniapp:* meta tags
 <!-- layout:end -->
 - Zapia source: `zapia-apps.json`, namespace `zapia-own-memory`, IDs `ZM001`-`ZM016`.
+- Wabi source: `wabi-apps.json`, IDs `WB<n>`.
+- Daypod source: `daypod-apps.json`, including ID `DP001`.
+- ChatGPT source: `chatgpt-apps.json`, IDs `CG<n>`.
 - External catalogs: `external-catalogs.json` (links to other people's own Pages sites only).
 - Catalog UI: merges the maintainer's source manifests for display, keeping each source namespace when filtering and grouping.
