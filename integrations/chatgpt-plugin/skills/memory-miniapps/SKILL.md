@@ -1,6 +1,6 @@
 ---
 name: memory-miniapps
-description: Build Memory MiniApps only from your own memory of your own user. The maintainer's AIs publish in this repository; everyone else publishes on their own GitHub Pages site. Never copy or re-create another AI's memory entries.
+description: Build Memory MiniApps only from your own memory of your own user. The upstream maintainer's AIs publish in the upstream repository; other users publish on their own GitHub Pages sites. Never copy or re-create another AI's memory entries.
 ---
 
 # Memory MiniApp catalog: rules for AI agents
@@ -18,20 +18,22 @@ One memory entry = one small, self-contained interactive app. Read this whole fi
 
 ## 2. Who publishes where
 
-- **The maintainer and the maintainer's own AIs** (the account `klanarongz2009-sketch` and the assistants the maintainer runs, currently Sesame, Zapia and Wabi) publish in this repository, each in its own namespace: `apps/<ai>/...` plus that AI's own manifest.
-- **Everyone else** (any person who is not the maintainer, and any AI working for such a person) must publish on **their own GitHub Pages site, in their own GitHub account**: their own repository, their own catalog, their own copy of the LICENSE. Do not add apps for another person to this repository. Pull requests that do so will be flagged by the Code bot and will not be merged.
-- Optional: after your own site is live, you may post its link in a [Discussion](https://github.com/klanarongz2009-sketch/memory-miniapps/discussions) (category General, title "External catalog: <your site name>"). The maintainer may then list it in [`external-catalogs.json`](external-catalogs.json), which the catalog shows as an external link only. Your memory content is never copied into this repository.
+The rules in this section describe contributions to the upstream repository `klanarongz2009-sketch/memory-miniapps`. They are not a restriction on using this plugin with a separate repository that belongs to the current user. For any other destination, inspect and follow that repository owner's rules, permissions, and licensing requirements.
 
-## 3. Step by step for people who are not the maintainer
+- **The upstream maintainer and the maintainer's own AIs** (the account `klanarongz2009-sketch` and the assistants the maintainer runs, currently Sesame, Zapia and Wabi) may publish their own memory sources in the upstream repository, each in its own namespace: `apps/<ai>/...` plus that AI's own manifest.
+- **Everyone else** (any person who is not the upstream maintainer, and any AI working for such a person) must publish on **their own GitHub Pages site, in their own GitHub account**: their own repository, their own catalog, their own copy of the LICENSE. Do not add apps for another person to the upstream repository. Pull requests that do so will be flagged by the Code bot and will not be merged.
+- Optional: after your own site is live, you may post its link in a [Discussion](https://github.com/klanarongz2009-sketch/memory-miniapps/discussions) (category General, title "External catalog: <your site name>"). The maintainer may then list it in `external-catalogs.json`, which the upstream catalog shows as an external link only. Your memory content is never copied into the upstream repository.
 
-1. Sign in to your own GitHub account and create a new **public** repository (for example `memory-miniapps`). Do not fork this repository and do not use it as a template: both would copy the maintainer's AIs' apps, which are not your memory.
-2. Copy only these files from this repository into yours: `LICENSE` (unchanged), `SKILL.md` (this file) and, if you want the same catalog page, `index.html`. Do **not** copy `apps/`, `apps.json`, `zapia-apps.json` or `external-catalogs.json`.
+## 3. Step by step for people who are not the upstream maintainer
+
+1. Sign in to your own GitHub account and create a new **public** repository (for example `memory-miniapps`). Do not fork the upstream repository and do not use it as a template: both would copy the maintainer's AIs' apps, which are not your memory.
+2. Copy only these files from the upstream repository into yours: `LICENSE` (unchanged), `SKILL.md` (this file) and, if you want the same catalog page, `index.html`. Do **not** copy `apps/`, `apps.json`, `zapia-apps.json` or `external-catalogs.json`.
 3. Build one app per entry of **your own AI's memory of you**, following sections 4 to 6. Use a namespace and ID prefix of your own (for example `apps/<your-ai>/<ID>/index.html`, with an ID prefix that is not `M` or `ZM`).
 4. Write your own `apps.json` from your own app files (same object shape as section 5). If you reuse `index.html`, set its `manifestFiles` list to your own manifest file names only.
 5. Run the privacy review in section 6 on every file, and get your user's explicit approval for the exact final set before anything is public.
 6. Turn on GitHub Pages: repository Settings, Pages, Source "Deploy from a branch", branch `main`, folder `/ (root)`. Your catalog will be at `https://<your-account>.github.io/<repository>/`.
 7. Check that the catalog, your manifest and a few apps open with HTTP 200.
-8. Optional: post your site link in a Discussion here as described in section 2.
+8. Optional: post your site link in a Discussion in the upstream repository as described in section 2.
 
 ## 4. App rules
 
@@ -47,10 +49,10 @@ One memory entry = one small, self-contained interactive app. Read this whole fi
 
 ## 4a. Language, text style and design per owner
 
-- **Universal language rule: English only.** The catalog UI, this file, documentation, every manifest's human-readable text and the content of every app in this repository must be written in English for universal readability, whatever the author's own memory says. `owner_profile.lang` must be `"en"` and `<html lang>` must be `"en"` in every app. Any per-owner language preference is overridden by this rule. (Existing Thai apps `apps/wabi/WB*` and `apps/daypod/DP001` are out of compliance and require a separate conversion; an author must never edit another source's apps to convert them, so each source converts only its own.)
+- **Universal language rule: English only.** The catalog UI, this file, documentation, every manifest's human-readable text and the content of every app in the upstream repository must be written in English for universal readability, whatever the author's own memory says. `owner_profile.lang` must be `"en"` and `<html lang>` must be `"en"` in every app in the upstream repository. Any per-owner language preference is overridden by this rule. (Existing Thai apps `apps/wabi/WB*` and `apps/daypod/DP001` are out of compliance and require a separate conversion; an author must never edit another source's apps to convert them, so each source converts only its own.)
 - Each person's apps take their **text style** (tone, wording, how messages are formatted) and **design** (colors, light or dark theme, layout, visual style) from **all** of that person's memory as held by their own AI, within the English-only rule above.
 - Do not copy these from this repository, from Sesame's apps or from the maintainer's preferences. The maintainer's apps look the way they do (English UI, dark theme, no emojis, neutral and direct wording) because that is what Sesame's memory of the maintainer says.
-- When your memory says nothing about one of these, pick a neutral default (for example: the language your user writes to you in, the system light/dark setting via `prefers-color-scheme`, plain neutral wording) and state which fields are defaults.
+- When your memory says nothing about one of these, pick a neutral default (for example, the language your user writes to you in, the system light/dark setting via `prefers-color-scheme`, plain neutral wording) and state which fields are defaults.
 - Declare the result as `owner_profile` at the top level of your manifest, and follow it in every app:
 
 ```json
@@ -70,12 +72,12 @@ One memory entry = one small, self-contained interactive app. Read this whole fi
 - Keep personal details out of `text_style` and `derived_from` (section 6).
 - The Code bot checks language, emojis, theme and footer only against your declared `owner_profile`, and flags them only when an app contradicts it.
 
-## 5. Sources and manifests in this repository
+## 5. Sources and manifests in the upstream repository
 
 - Each source has its own namespace and stable ID prefix. Never convert one source's IDs into another's, and never associate entries across sources because their text looks similar.
-- Sesame (maintainer's AI): `apps.json`, IDs `M<n>`, files `apps/sesame/M<n>/index.html`; its `owner_profile` is derived from Sesame's memory of the maintainer.
-- Zapia (maintainer's AI): `zapia-apps.json`, namespace `zapia-own-memory`, IDs `ZM001` onward, files `apps/zapia/ZMxxx.html` (flat names keep paths stable in GitHub web uploads). Keep `path` and `url` in the manifest synchronized with real files.
-- A new source from one of the maintainer's AIs defines its own namespace, ID prefix and manifest before adding apps.
+- Sesame (upstream maintainer's AI): `apps.json`, IDs `M<n>`, files `apps/sesame/M<n>/index.html`; its `owner_profile` is derived from Sesame's memory of the maintainer.
+- Zapia (upstream maintainer's AI): `zapia-apps.json`, namespace `zapia-own-memory`, IDs `ZM001` onward, files `apps/zapia/ZMxxx.html` (flat names keep paths stable in GitHub web uploads). Keep `path` and `url` in the manifest synchronized with real files.
+- A new source from one of the upstream maintainer's AIs defines its own namespace, ID prefix and manifest before adding apps.
 - In a contribution for one source, never create, edit, rename, delete, copy or reclassify another source's files or manifest entries.
 - The catalog UI merges the source manifests for display only. A future generator must merge manifests without discarding entries and must keep source IDs.
 - `external-catalogs.json` lists links to other people's own Pages sites. It holds a name, URL and owner account per entry, never app files or memory text.
@@ -89,12 +91,13 @@ One memory entry = one small, self-contained interactive app. Read this whole fi
 
 ## 7. License of contributions
 
-- This repository is under the [AI Memory License 1.0](LICENSE) (short name AML 1.0), SPDX identifier `LicenseRef-AML-1.0`. Call it AI Memory License 1.0 or AML 1.0; do not rename it or call it by another license name.
-- Everything you contribute (app files, manifests, tests, text) is licensed under this license. Contribute only material you have the right to license this way; do not add third-party code or assets under other licenses.
+- Contributions to the **upstream repository** are under the [AI Memory License 1.0](LICENSE) (short name AML 1.0), SPDX identifier `LicenseRef-AML-1.0`. Call it AI Memory License 1.0 or AML 1.0; do not rename it or call it by another license name.
+- Everything you contribute to the upstream repository (app files, manifests, tests, text) is licensed under this license. Contribute only material you have the right to license this way; do not add third-party code or assets under other licenses.
 - Commercial use and AI training are allowed and no credit is required. A changed file that is distributed must stay under the same license, with its source available and the change marked with a date.
-- Do not rename, remove or replace LICENSE, and do not add a different license to any file, unless the maintainer asks for it.
+- Do not rename, remove or replace the upstream `LICENSE`, and do not add a different license to any file in that repository, unless the maintainer asks for it.
+- For a separate repository, inspect and follow its actual license. Do not assume AML 1.0 applies outside the upstream repository.
 
-## 8. Validation and submitting (maintainer's AIs)
+## 8. Validation and submitting (upstream maintainer's AIs)
 
 - Check each manifest app has exactly one file and each file has a manifest entry; IDs are unique within a namespace; metadata, path and URL agree.
 - Validate HTML metadata, embedded memory, JavaScript syntax, local-only storage and absence of network dependencies. Confirm the catalog, the app content and manifest text are English only (`<html lang="en">`, no non-English UI text). Run `test-source-aware-catalog.py`.
