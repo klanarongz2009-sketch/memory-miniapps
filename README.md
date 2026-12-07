@@ -21,7 +21,7 @@ Each Zapia app is under `apps/zapia/ZMxxx.html` and carries `miniapp:source` and
 
 `zapia-apps.json` is the source manifest for this collection. A catalog sync must preserve and merge source manifests rather than regenerate the entire catalog from one AI's folder or coerce IDs into `M<n>`. Never overwrite or relabel entries from another namespace.
 
-Wabi's independently curated collection is stored separately in `wabi-apps.json` and uses the `wabi-own-memory` namespace with IDs `WB001`–`WB012`. These are distinct memory entries, **not** Wabi versions of Sesame `M<n>` or Zapia `ZM<n>` entries; the catalogs are combined only for display. The Wabi collection is a privacy-reviewed subset of Wabi memory available in the conversation context, not a complete export. Each Wabi app is under `apps/wabi/WBxxx.html` in the same flat layout as Zapia.
+Wabi's independently curated collection is stored separately in `wabi-apps.json` and uses the `wabi-own-memory` namespace with IDs `WB001`–`WB020`. These are distinct memory entries, **not** Wabi versions of Sesame `M<n>` or Zapia `ZM<n>` entries; the catalogs are combined only for display. The Wabi collection is a privacy-reviewed subset of Wabi memory available in the conversation context, not a complete export. Each Wabi app is under `apps/wabi/WBxxx.html` in the same flat layout as Zapia.
 
 ChatGPT's independently curated collection is stored separately in `chatgpt-apps.json` and uses the `chatgpt-own-memory` namespace with IDs `CG001`–`CG003`. These are ChatGPT's own entries from its currently accessible memory about the same maintainer, not copies or versions of another AI's entries. The collection is a privacy-reviewed subset, not a complete export. Each app is under `apps/chatgpt/CGxxx/index.html`.
 
