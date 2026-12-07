@@ -121,7 +121,7 @@ class SourceAwareCatalogTests(unittest.TestCase):
   self.assertEqual(d["owner_profile"]["built_by"],"ChatGPT")
   ids=[a["id"] for a in d["apps"]]; self.assertEqual(ids,["CG001","CG002","CG003"])
   for a in d["apps"]:
-   self.assertEqual(a["source"],d["source_id_namespace"]); self.assertEqual(a["source_id"],a["source_id"])
+   self.assertEqual(a["source"],d["source_id_namespace"]); self.assertTrue(a["source_id"])
    self.assertEqual(a["ai"],"chatgpt"); self.assertFalse(a["retired"])
    p=ROOT/a["path"]/"index.html"; self.assertTrue(p.is_file(),str(p))
    html=p.read_text()
