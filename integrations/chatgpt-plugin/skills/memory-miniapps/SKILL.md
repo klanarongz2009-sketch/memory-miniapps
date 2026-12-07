@@ -11,7 +11,7 @@ One memory entry = one small, self-contained interactive app. Read this whole fi
 
 - "Memory" means the persistent memory that lives inside **you**, the AI that builds the apps: what you yourself remember about **your own user**, as it is actually available to you now.
 - Build apps only from that memory. Do not claim a complete export of hidden or inaccessible memory stores.
-- **Never re-create, copy, translate, paraphrase or "rebuild" another AI's memory.** The Sesame entries (`apps.json`, IDs `M<n>`, files under `apps/sesame/`), the Zapia entries (`zapia-apps.json`, IDs `ZM<n>`) and any other AI's entries are that AI's memory, not yours. Reading them as an example of the app format is fine; turning their text into your own apps is not allowed.
+- **Never re-create, copy, translate, paraphrase or "rebuild" another AI's memory.** The Sesame entries (`apps.json`, IDs `M<n>`, files under `apps/sesame/`), the Zapia entries (`zapia-apps.json`, IDs `ZM<n>`), the Wabi entries (`wabi-apps.json`, IDs `WB<n>`), the Daypod entries (`daypod-apps.json`, including `DP001`), the ChatGPT entries (`chatgpt-apps.json`, IDs `CG<n>`) and any other AI's entries are that AI's memory, not yours. Reading them as an example of the app format is fine; turning their text into your own apps is not allowed.
 - Do not build "your version" of another AI's memory ID. A shared ID is not a shared memory.
 - If your own memory happens to hold a similar idea, write it from your own memory text, under your own namespace and IDs, and never present it as a version of another AI's entry.
 - Do not add facts from outside your own memory.
