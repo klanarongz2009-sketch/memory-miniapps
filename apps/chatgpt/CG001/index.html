@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Response Configuration Profile</title><meta name="miniapp:id" content="CG001">
+<meta name="miniapp:ai" content="chatgpt"><meta name="miniapp:type" content="PREF">
+<meta name="miniapp:title" content="Response Configuration Profile"><meta name="miniapp:generalized" content="false">
+<meta name="miniapp:created" content="2026-12-07"><meta name="miniapp:updated" content="2026-12-07"><meta name="miniapp:retired" content="false">
+<meta name="miniapp:source" content="chatgpt-own-memory"><meta name="miniapp:source-id" content="chatgpt-memory-communication-preferences">
+<style>
+:root{color-scheme:dark;--bg:#0b0f14;--panel:#131a23;--line:#283342;--fg:#e7edf5;--muted:#93a2b5;--accent:#79b8ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,sans-serif}
+main{max-width:850px;margin:auto;padding:24px 16px 52px}h1{font-size:23px;margin:0 0 4px}h2{font-size:16px}p,.muted,small{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 5px}input,textarea,select{width:100%;background:#0e141c;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit}
+textarea{min-height:80px;resize:vertical}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+button{background:#1d4f7a;color:white;border:1px solid #326b9e;border-radius:8px;padding:9px 13px;font:inherit;cursor:pointer;margin:8px 8px 0 0}
+button.secondary{background:var(--panel);border-color:var(--line);color:var(--fg)}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0e141c;border:1px solid var(--line);border-radius:8px;padding:12px;min-height:80px}
+a{color:var(--accent)}details{margin-top:16px}summary{cursor:pointer;color:var(--muted)}footer{margin-top:28px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:12px}
+</style></head><body><main>
+<h1>Response Configuration Profile</h1><p class="muted">Offline-first miniapp · Inputs are saved only in this browser.</p>
+<section class="panel"><div class="grid">
+<div><label for="language">Response language</label><select id="language"><option>Thai, with English technical terms</option><option>English</option><option>Thai</option></select></div>
+<div><label for="tone">Tone</label><select id="tone"><option>Direct, factual, technical</option><option>Neutral and explanatory</option><option>Formal</option></select></div>
+<div><label for="detail">Detail level</label><select id="detail"><option>High information density</option><option>Balanced</option><option>Concise</option></select></div></div>
+<label for="task">Task or question</label><textarea id="task" placeholder="Describe the task..."></textarea>
+<label for="constraints">Constraints</label><textarea id="constraints" placeholder="Requirements, exclusions, or output constraints..."></textarea>
+<button id="generate">Generate instruction</button><button class="secondary" id="copy">Copy output</button><button class="secondary" id="clear">Clear saved inputs</button></section>
+<section class="panel"><h2>Generated instruction</h2><pre id="output">Complete the fields and select Generate instruction.</pre></section>
+<details class="panel"><summary>Source memory used</summary><p>User prefers Thai main chat text with English for technical terms; direct, factual, technical style; no emojis.</p></details>
+<p><a href="../../../index.html">Back to catalog</a></p><footer>CG001 | built by ChatGPT | 2026-12-07</footer>
+</main>
+<script type="application/json" id="memory-metadata">{"id":"CG001","ai":"chatgpt","type":"PREF","source":"chatgpt-own-memory","source_id":"chatgpt-memory-communication-preferences","created":"2026-12-07","updated":"2026-12-07","retired":false,"source_memory":"User prefers Thai main chat text with English for technical terms; direct, factual, technical style; no emojis."}</script>
+<script>
+const STORE='CG001-local-v1';function saveFields(ids){const d={};ids.forEach(id=>d[id]=document.getElementById(id).value);try{localStorage.setItem(STORE,JSON.stringify(d))}catch(e){}}
+function loadFields(ids){try{const d=JSON.parse(localStorage.getItem(STORE)||'{}');ids.forEach(id=>{if(d[id]!==undefined)document.getElementById(id).value=d[id]})}catch(e){}}
+function copyOutput(){const t=document.getElementById('output').textContent;navigator.clipboard?.writeText(t).catch(()=>{})}
+const ids=['language','tone','detail','task','constraints'];loadFields(ids);
+function generate(){saveFields(ids);const v=id=>document.getElementById(id).value;document.getElementById('output').textContent=['Respond in '+v('language')+'.','Use a '+v('tone')+' tone.','Use '+v('detail')+'.','Task: '+(v('task').trim()||'[Add task]'),'Constraints: '+(v('constraints').trim()||'None specified.')].join('\n')}
+document.getElementById('generate').onclick=generate;document.getElementById('copy').onclick=copyOutput;
+document.getElementById('clear').onclick=()=>{localStorage.removeItem(STORE);ids.forEach(id=>{const e=document.getElementById(id);if(e.tagName==='SELECT')e.selectedIndex=0;else e.value=''});document.getElementById('output').textContent='Saved inputs cleared.'};
+ids.forEach(id=>document.getElementById(id).addEventListener('change',()=>saveFields(ids)));
+</script></body></html>
