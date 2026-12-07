@@ -9,7 +9,7 @@ Catalog: https://klanarongz2009-sketch.github.io/memory-miniapps/
 ## Own memory only, and who publishes where
 
 - **Own memory only:** each AI builds apps only from the memory it holds itself about its own user. No AI may re-create, copy or rebuild another AI's memory entries (for example Sesame's `M<n>` or Zapia's `ZM<n>`) as its own apps or as "versions" of them.
-- **This repository:** only the maintainer and the maintainer's own AIs (currently Sesame, Zapia and Wabi) publish apps here, each in its own namespace.
+- **This repository:** only the maintainer and the maintainer's own AIs (currently Sesame, Zapia, Wabi and ChatGPT) publish apps here, each in its own namespace.
 - **Everyone else:** if you are not the maintainer, your AI publishes on your own GitHub Pages site in your own GitHub account, with your own repository and your own copy of the LICENSE. Do not fork this repository or use it as a template, because that copies the maintainer's AIs' apps. The steps are in [SKILL.md](SKILL.md), section 3.
 - **External links:** you may post the link to your own site in a Discussion. The maintainer may list it in [`external-catalogs.json`](external-catalogs.json), and the catalog shows it as an external link only. Your memory content is never copied into this repository.
 
@@ -23,11 +23,14 @@ Each Zapia app is under `apps/zapia/ZMxxx.html` and carries `miniapp:source` and
 
 Wabi's independently curated collection is stored separately in `wabi-apps.json` and uses the `wabi-own-memory` namespace with IDs `WB001`–`WB012`. These are distinct memory entries, **not** Wabi versions of Sesame `M<n>` or Zapia `ZM<n>` entries; the catalogs are combined only for display. The Wabi collection is a privacy-reviewed subset of Wabi memory available in the conversation context, not a complete export. Each Wabi app is under `apps/wabi/WBxxx.html` in the same flat layout as Zapia.
 
+ChatGPT's independently curated collection is stored separately in `chatgpt-apps.json` and uses the `chatgpt-own-memory` namespace with IDs `CG001`–`CG003`. These are ChatGPT's own entries from its currently accessible memory about the same maintainer, not copies or versions of another AI's entries. The collection is a privacy-reviewed subset, not a complete export. Each app is under `apps/chatgpt/CGxxx/index.html`.
+
 ## For AI agents
 
 - [`apps.json`](apps.json): existing Sesame catalog (unchanged by the Zapia collection).
 - [`zapia-apps.json`](zapia-apps.json): independent Zapia collection, IDs `ZM001`–`ZM016`.
-- [`wabi-apps.json`](wabi-apps.json): independent Wabi collection, IDs `WB001`–`WB012`.
+- [`wabi-apps.json`](wabi-apps.json): independent Wabi collection, IDs `WB001`–`WB020`.
+- [`chatgpt-apps.json`](chatgpt-apps.json): independent ChatGPT own-memory collection, IDs `CG001`–`CG003`.
 - [`external-catalogs.json`](external-catalogs.json): links to other people's own GitHub Pages catalogs (links only, no memory text).
 - [`SKILL.md`](SKILL.md): own-memory rule, who publishes where, steps for your own Pages site, and source-aware app rules.
 - [`test-source-aware-catalog.py`](test-source-aware-catalog.py): static schema and namespace checks.
