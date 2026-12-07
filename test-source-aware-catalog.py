@@ -21,7 +21,7 @@ class SourceAwareCatalogTests(unittest.TestCase):
   self.assertTrue(zapia_ids.isdisjoint(base_ids))
   self.assertFalse(any(a.get("source")==d["source_id_namespace"] for a in base["apps"]))
   ui=(ROOT/"index.html").read_text(); self.assertIn("sourceOf(a)+'::'+a.id",ui)
-  self.assertIn("manifestFiles=['apps.json','zapia-apps.json','wabi-apps.json','daypod-apps.json']",ui)
+  self.assertIn("manifestFiles=['apps.json','zapia-apps.json','wabi-apps.json','daypod-apps.json','chatgpt-apps.json']",ui)
 
  def test_app_storage_failure_is_visible_and_reset_clears_ui_first(self):
   for i in range(1,17):
@@ -112,4 +112,31 @@ class SourceAwareCatalogTests(unittest.TestCase):
   self.assertTrue(a["url"].endswith("/apps/daypod/DP001/"))
   self.assertFalse(re.search(r'[\u0e00-\u0e7f]',html),"DP001 HTML contains Thai characters")
   self.assertFalse(re.search(r'[\u0e00-\u0e7f]',json.dumps(d,ensure_ascii=False)),"DP001 manifest contains Thai characters")
+
+ def test_chatgpt_manifest_namespace_and_routes(self):
+  d=json.loads((ROOT/"chatgpt-apps.json").read_text())
+  self.assertEqual(d["source_id_namespace"],"chatgpt-own-memory")
+  self.assertEqual(d["count"],3); self.assertEqual(len(d["apps"]),3)
+  self.assertEqual(d["ai"],"chatgpt"); self.assertEqual(d["live_count"],3)
+  self.assertEqual(d["owner_profile"]["built_by"],"ChatGPT")
+  ids=[a["id"] for a in d["apps"]]; self.assertEqual(ids,["CG001","CG002","CG003"])
+  for a in d["apps"]:
+   self.assertEqual(a["source"],d["source_id_namespace"]); self.assertTrue(a["source_id"])
+   self.assertEqual(a["ai"],"chatgpt"); self.assertFalse(a["retired"])
+   p=ROOT/a["path"]/"index.html"; self.assertTrue(p.is_file(),str(p))
+   html=p.read_text()
+   self.assertIn('<html lang="en">',html)
+   self.assertIn(f'<meta name="miniapp:id" content="{a["id"]}">',html)
+   self.assertIn(f'<meta name="miniapp:source" content="{a["source"]}">',html)
+   self.assertIn(f'<meta name="miniapp:source-id" content="{a["source_id"]}">',html)
+   self.assertIn(a["text"],html)
+   self.assertIn(f'{a["id"]} | built by ChatGPT |',html)
+ def test_chatgpt_storage_failure_is_visible_and_reset_clears_ui_first(self):
+  for i in range(1,4):
+   h=(ROOT/f"apps/chatgpt/CG{i:03}/index.html").read_text()
+   self.assertIn("Browser storage is unavailable. Changes will not be saved.",h)
+   self.assertIn("Not saved: browser storage is unavailable or full.",h)
+   self.assertIn("Reset on this page, but saved data could not be cleared from browser storage.",h)
+   self.assertLess(h.index("document.getElementById('output').textContent='Inputs reset on this page.'"),h.index("localStorage.removeItem(STORE)"))
+
 if __name__=="__main__": unittest.main()
