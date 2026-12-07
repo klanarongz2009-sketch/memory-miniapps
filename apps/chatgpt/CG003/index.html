@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multi-Agent Workflow Planner</title><meta name="miniapp:id" content="CG003"><meta name="miniapp:ai" content="chatgpt">
+<meta name="miniapp:type" content="INTEREST"><meta name="miniapp:title" content="Multi-Agent Workflow Planner">
+<meta name="miniapp:generalized" content="false"><meta name="miniapp:created" content="2026-12-07"><meta name="miniapp:updated" content="2026-12-07"><meta name="miniapp:retired" content="false">
+<meta name="miniapp:source" content="chatgpt-own-memory"><meta name="miniapp:source-id" content="chatgpt-memory-agent-systems-interests">
+<style>
+:root{color-scheme:dark;--bg:#0b0f14;--panel:#131a23;--line:#283342;--fg:#e7edf5;--muted:#93a2b5;--accent:#79b8ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,sans-serif}
+main{max-width:850px;margin:auto;padding:24px 16px 52px}h1{font-size:23px;margin:0 0 4px}h2{font-size:16px}p,.muted,small{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 5px}textarea{width:100%;min-height:80px;resize:vertical;background:#0e141c;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}button{background:#1d4f7a;color:white;border:1px solid #326b9e;border-radius:8px;padding:9px 13px;font:inherit;cursor:pointer;margin:8px 8px 0 0}
+button.secondary{background:var(--panel);border-color:var(--line);color:var(--fg)}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0e141c;border:1px solid var(--line);border-radius:8px;padding:12px;min-height:80px}
+a{color:var(--accent)}details{margin-top:16px}summary{cursor:pointer;color:var(--muted)}footer{margin-top:28px;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:12px}
+</style></head><body><main>
+<h1>Multi-Agent Workflow Planner</h1><p class="muted">Offline-first miniapp · Inputs are saved only in this browser.</p>
+<section class="panel"><p>Map each agent's responsibility, allowed tools, input/output contract, and review boundary. Avoid shared unrestricted credentials.</p>
+<div class="grid">
+<div><label for="objective">Workflow objective</label><textarea id="objective"></textarea></div><div><label for="agents">Agents and responsibilities</label><textarea id="agents" placeholder="Agent A: research; Agent B: verify..."></textarea></div>
+<div><label for="handoff">Handoff contracts</label><textarea id="handoff" placeholder="Required input/output schema and acceptance conditions..."></textarea></div><div><label for="tools">Tool permissions</label><textarea id="tools" placeholder="Allowed tools, scope, and denied actions..."></textarea></div>
+<div><label for="memory">Memory and retrieval scope</label><textarea id="memory" placeholder="Approved sources, retention, and retrieval boundaries..."></textarea></div><div><label for="security">Security controls</label><textarea id="security" placeholder="Prompt-injection handling, least privilege, approval gates..."></textarea></div>
+<div><label for="audit">Audit and observability</label><textarea id="audit" placeholder="Logs, trace IDs, decision records, external kill switch..."></textarea></div><div><label for="review">Human review and failure path</label><textarea id="review" placeholder="Escalation conditions, fallback, and final approval..."></textarea></div></div>
+<button id="generate">Generate workflow specification</button><button class="secondary" id="copy">Copy output</button><button class="secondary" id="clear">Clear saved inputs</button></section>
+<section class="panel"><h2>Workflow specification</h2><pre id="output">Fill in the workflow fields to create a specification.</pre></section>
+<details class="panel"><summary>Source memory used</summary><p>AI interests: multi-model chaining, contextual RAG, MCP security, agent architecture, prompt injection, agent governance/transparency of background agents.</p></details>
+<p><a href="../../../index.html">Back to catalog</a></p><footer>CG003 | built by ChatGPT | 2026-12-07</footer>
+</main>
+<script type="application/json" id="memory-metadata">{"id":"CG003","ai":"chatgpt","type":"INTEREST","source":"chatgpt-own-memory","source_id":"chatgpt-memory-agent-systems-interests","created":"2026-12-07","updated":"2026-12-07","retired":false,"source_memory":"AI interests: multi-model chaining, contextual RAG, MCP security, agent architecture, prompt injection, agent governance/transparency of background agents."}</script>
+<script>
+const STORE='CG003-local-v1';function saveFields(ids){const d={};ids.forEach(id=>d[id]=document.getElementById(id).value);try{localStorage.setItem(STORE,JSON.stringify(d))}catch(e){}}
+function loadFields(ids){try{const d=JSON.parse(localStorage.getItem(STORE)||'{}');ids.forEach(id=>{if(d[id]!==undefined)document.getElementById(id).value=d[id]})}catch(e){}}
+function copyOutput(){const t=document.getElementById('output').textContent;navigator.clipboard?.writeText(t).catch(()=>{})}
+const ids=['objective','agents','handoff','tools','memory','security','audit','review'];loadFields(ids);
+function generate(){saveFields(ids);const labels=['Objective','Agents and responsibilities','Handoff contracts','Tool permissions','Memory and retrieval scope','Security controls','Audit and observability','Human review and failure path'];document.getElementById('output').textContent=ids.map((id,i)=>labels[i]+'\n'+(document.getElementById(id).value.trim()||'[Not specified]')).join('\n\n')}
+document.getElementById('generate').onclick=generate;document.getElementById('copy').onclick=copyOutput;
+document.getElementById('clear').onclick=()=>{localStorage.removeItem(STORE);ids.forEach(id=>document.getElementById(id).value='');document.getElementById('output').textContent='Saved inputs cleared.'};
+ids.forEach(id=>document.getElementById(id).addEventListener('change',()=>saveFields(ids)));
+</script></body></html>
