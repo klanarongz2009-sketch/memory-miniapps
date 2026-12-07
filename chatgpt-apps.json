@@ -1,0 +1,74 @@
+{
+  "name": "ChatGPT own-memory collection",
+  "schema_version": 1,
+  "source_id_namespace": "chatgpt-own-memory",
+  "source_note": "Privacy-reviewed subset of ChatGPT's own currently accessible memory about the repository maintainer. It is not a complete export of hidden or inaccessible memory stores and is not copied from Sesame, Zapia, Wabi, or Daypod collections.",
+  "generated": "2026-12-07",
+  "count": 3,
+  "ai": "chatgpt",
+  "live_count": 3,
+  "owner_profile": {
+    "owner": "klanarongz2009-sketch",
+    "built_by": "ChatGPT",
+    "lang": "en",
+    "theme": "dark",
+    "emoji": false,
+    "text_style": "Direct, factual, technical wording with concise labels and high information density.",
+    "footer": "{id} | built by {ai} | {created}",
+    "derived_from": [
+      "Communication preferences in ChatGPT's accessible memory",
+      "Digital-systems builder identity in ChatGPT's accessible memory",
+      "AI systems and agent-governance interests in ChatGPT's accessible memory"
+    ],
+    "defaults": [
+      "The specific UI layout and interaction model are implementation choices."
+    ]
+  },
+  "apps": [
+    {
+      "id": "CG001",
+      "source": "chatgpt-own-memory",
+      "source_id": "chatgpt-memory-communication-preferences",
+      "ai": "chatgpt",
+      "type": "PREF",
+      "title": "Response Configuration Profile",
+      "generalized": false,
+      "retired": false,
+      "created": "2026-12-07",
+      "updated": "2026-12-07",
+      "path": "apps/chatgpt/CG001/",
+      "url": "https://klanarongz2009-sketch.github.io/memory-miniapps/apps/chatgpt/CG001/",
+      "text": "User prefers Thai main chat text with English for technical terms; direct, factual, technical style; no emojis."
+    },
+    {
+      "id": "CG002",
+      "source": "chatgpt-own-memory",
+      "source_id": "chatgpt-memory-digital-systems-builder",
+      "ai": "chatgpt",
+      "type": "IDENTITY",
+      "title": "AI Systems Architecture Canvas",
+      "generalized": false,
+      "retired": false,
+      "created": "2026-12-07",
+      "updated": "2026-12-07",
+      "path": "apps/chatgpt/CG002/",
+      "url": "https://klanarongz2009-sketch.github.io/memory-miniapps/apps/chatgpt/CG002/",
+      "text": "User wants long-term identity framed as System Builder / Digital Architect / AI Operator / AI Systems Orchestrator; user says interest is designing and building AI-enabled digital systems, not only consuming tools."
+    },
+    {
+      "id": "CG003",
+      "source": "chatgpt-own-memory",
+      "source_id": "chatgpt-memory-agent-systems-interests",
+      "ai": "chatgpt",
+      "type": "INTEREST",
+      "title": "Multi-Agent Workflow Planner",
+      "generalized": false,
+      "retired": false,
+      "created": "2026-12-07",
+      "updated": "2026-12-07",
+      "path": "apps/chatgpt/CG003/",
+      "url": "https://klanarongz2009-sketch.github.io/memory-miniapps/apps/chatgpt/CG003/",
+      "text": "AI interests: multi-model chaining, contextual RAG, MCP security, agent architecture, prompt injection, agent governance/transparency of background agents."
+    }
+  ]
+}
