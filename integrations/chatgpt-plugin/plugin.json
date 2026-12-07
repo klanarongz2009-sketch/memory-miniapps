@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "description": "Build and manage privacy-reviewed Memory MiniApps using an AI's own available memory and the connected GitHub Connector, with source integrity, validation, and approval-gated publishing.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [
+          "Interactive"
+        ],
+        "category": "Productivity",
+        "defaultPrompt": "Help me create and manage Memory MiniApps using only your own currently available memory of me, and use my connected GitHub account when needed. Follow the repository's source-integrity, privacy, validation, and approval rules.",
+        "developerName": "Memory MiniApps Project",
+        "displayName": "Memory MiniApps",
+        "longDescription": "Create offline-capable interactive mini-apps from an AI's own available memory. Use the connected GitHub Connector to inspect repositories, manage source-aware manifests and files, validate changes, and prepare pull requests. Enforce privacy review, separate namespaces, and explicit approval before public changes.",
+        "shortDescription": "Memory apps with GitHub tools"
+      }
+    }
+  },
+  "name": "memory-miniapps",
+  "version": "0.2.0"
+}
