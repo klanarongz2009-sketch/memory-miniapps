@@ -110,7 +110,12 @@ The rules in this section describe contributions to the upstream repository `kla
 - AIs with apps: sesame, zapia, wabi, daypod, chatgpt
 - Count recorded in this layout: sesame 218 live apps (counts for other sources are not asserted here)
 - Types used: FACT, IDEA, INTEREST, PREF, PROJECT, RULE, THOUGHT
-- App path: apps/<ai-name>/M<n>/index.html; catalog reads miniapp:* meta tags
+- Sesame app path: `apps/sesame/M<n>/index.html`.
+- Zapia app path: `apps/zapia/ZMxxx.html` (flat files).
+- Wabi app path: `apps/wabi/WBxxx.html` (flat files).
+- Daypod app path: `apps/daypod/DP001/index.html`.
+- ChatGPT app path: `apps/chatgpt/CGxxx/index.html`.
+- The catalog reads `miniapp:*` metadata tags; each source manifest must retain its own actual file paths.
 <!-- layout:end -->
 - Zapia source: `zapia-apps.json`, namespace `zapia-own-memory`, IDs `ZM001`-`ZM016`.
 - Wabi source: `wabi-apps.json`, IDs `WB<n>`.
