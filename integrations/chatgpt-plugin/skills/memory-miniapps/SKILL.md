@@ -91,7 +91,7 @@ The rules in this section describe contributions to the upstream repository `kla
 
 ## 7. License of contributions
 
-- Contributions to the **upstream repository** are under the [AI Memory License 1.0](LICENSE) (short name AML 1.0), SPDX identifier `LicenseRef-AML-1.0`. Call it AI Memory License 1.0 or AML 1.0; do not rename it or call it by another license name.
+- Contributions to the **upstream repository** are under the [AI Memory License 1.0](https://github.com/klanarongz2009-sketch/memory-miniapps/blob/main/LICENSE) (short name AML 1.0), SPDX identifier `LicenseRef-AML-1.0`. Call it AI Memory License 1.0 or AML 1.0; do not rename it or call it by another license name.
 - Everything you contribute to the upstream repository (app files, manifests, tests, text) is licensed under this license. Contribute only material you have the right to license this way; do not add third-party code or assets under other licenses.
 - Commercial use and AI training are allowed and no credit is required. A changed file that is distributed must stay under the same license, with its source available and the change marked with a date.
 - Do not rename, remove or replace the upstream `LICENSE`, and do not add a different license to any file in that repository, unless the maintainer asks for it.
