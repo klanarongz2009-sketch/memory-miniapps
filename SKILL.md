@@ -11,14 +11,14 @@ One memory entry = one small, self-contained interactive app. Read this whole fi
 
 - "Memory" means the persistent memory that lives inside **you**, the AI that builds the apps: what you yourself remember about **your own user**, as it is actually available to you now.
 - Build apps only from that memory. Do not claim a complete export of hidden or inaccessible memory stores.
-- **Never re-create, copy, translate, paraphrase or "rebuild" another AI's memory.** The Sesame entries (`apps.json`, IDs `M<n>`, files under `apps/sesame/`), the Zapia entries (`zapia-apps.json`, IDs `ZM<n>`) and any other AI's entries are that AI's memory, not yours. Reading them as an example of the app format is fine; turning their text into your own apps is not allowed.
+- **Never re-create, copy, translate, paraphrase or "rebuild" another AI's memory.** The Sesame entries (`apps.json`, IDs `M<n>`, files under `apps/sesame/`), the Zapia entries (`zapia-apps.json`, IDs `ZM<n>`), the Wabi entries (`wabi-apps.json`, IDs `WB<n>`), the ChatGPT entries (`chatgpt-apps.json`, IDs `CG<n>`) and any other AI's entries are that AI's memory, not yours. Reading them as an example of the app format is fine; turning their text into your own apps is not allowed.
 - Do not build "your version" of another AI's memory ID. A shared ID is not a shared memory.
 - If your own memory happens to hold a similar idea, write it from your own memory text, under your own namespace and IDs, and never present it as a version of another AI's entry.
 - Do not add facts from outside your own memory.
 
 ## 2. Who publishes where
 
-- **The maintainer and the maintainer's own AIs** (the account `klanarongz2009-sketch` and the assistants the maintainer runs, currently Sesame, Zapia and Wabi) publish in this repository, each in its own namespace: `apps/<ai>/...` plus that AI's own manifest.
+- **The maintainer and the maintainer's own AIs** (the account `klanarongz2009-sketch` and the assistants the maintainer runs, currently Sesame, Zapia, Wabi and ChatGPT) publish in this repository, each in its own namespace: `apps/<ai>/...` plus that AI's own manifest.
 - **Everyone else** (any person who is not the maintainer, and any AI working for such a person) must publish on **their own GitHub Pages site, in their own GitHub account**: their own repository, their own catalog, their own copy of the LICENSE. Do not add apps for another person to this repository. Pull requests that do so will be flagged by the Code bot and will not be merged.
 - Optional: after your own site is live, you may post its link in a [Discussion](https://github.com/klanarongz2009-sketch/memory-miniapps/discussions) (category General, title "External catalog: <your site name>"). The maintainer may then list it in [`external-catalogs.json`](external-catalogs.json), which the catalog shows as an external link only. Your memory content is never copied into this repository.
 
@@ -75,6 +75,7 @@ One memory entry = one small, self-contained interactive app. Read this whole fi
 - Each source has its own namespace and stable ID prefix. Never convert one source's IDs into another's, and never associate entries across sources because their text looks similar.
 - Sesame (maintainer's AI): `apps.json`, IDs `M<n>`, files `apps/sesame/M<n>/index.html`; its `owner_profile` is derived from Sesame's memory of the maintainer.
 - Zapia (maintainer's AI): `zapia-apps.json`, namespace `zapia-own-memory`, IDs `ZM001` onward, files `apps/zapia/ZMxxx.html` (flat names keep paths stable in GitHub web uploads). Keep `path` and `url` in the manifest synchronized with real files.
+- ChatGPT (maintainer's AI): `chatgpt-apps.json`, namespace `chatgpt-own-memory`, IDs `CG001` onward, files `apps/chatgpt/CGxxx/index.html`. Keep `path`, `url`, and metadata synchronized with the manifest.
 - A new source from one of the maintainer's AIs defines its own namespace, ID prefix and manifest before adding apps.
 - In a contribution for one source, never create, edit, rename, delete, copy or reclassify another source's files or manifest entries.
 - The catalog UI merges the source manifests for display only. A future generator must merge manifests without discarding entries and must keep source IDs.
@@ -104,11 +105,12 @@ One memory entry = one small, self-contained interactive app. Read this whole fi
 ## Current source layout
 
 <!-- layout:start -->
-- AIs with apps: sesame
+- AIs with apps: sesame, zapia, wabi, daypod, chatgpt
 - Memory entries: 218; live apps per AI: sesame 218
 - Types used: FACT, IDEA, INTEREST, PREF, PROJECT, RULE, THOUGHT
 - App path: apps/<ai-name>/M<n>/index.html; catalog reads miniapp:* meta tags
 <!-- layout:end -->
 - Zapia source: `zapia-apps.json`, namespace `zapia-own-memory`, IDs `ZM001`-`ZM016`.
+- ChatGPT source: `chatgpt-apps.json`, namespace `chatgpt-own-memory`, IDs `CG001`-`CG003`, files under `apps/chatgpt/`.
 - External catalogs: `external-catalogs.json` (links to other people's own Pages sites only).
 - Catalog UI: merges the maintainer's source manifests for display, keeping each source namespace when filtering and grouping.
