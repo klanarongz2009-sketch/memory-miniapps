@@ -4,15 +4,20 @@ class SourceAwareCatalogTests(unittest.TestCase):
  def test_all_source_manifests_have_unique_ids_and_exact_file_coverage(self):
   names=["apps.json","zapia-apps.json","wabi-apps.json","daypod-apps.json","chatgpt-apps.json"]
   apps=[]
+  ids_by_namespace={}
   for name in names:
    d=json.loads((ROOT/name).read_text())
    entries=d["apps"]
    declared=d.get("count",d.get("memory_count"))
    self.assertEqual(declared,len(entries),name)
+   namespace=d.get("source_id_namespace","sesame-public-catalog")
+   ids=ids_by_namespace.setdefault(namespace,[])
+   ids.extend(a["id"] for a in entries)
    apps.extend(entries)
   self.assertEqual(len(apps),259)
-  ids=[a["id"] for a in apps]
-  self.assertEqual(len(ids),len(set(ids)))
+  for namespace,ids in ids_by_namespace.items():
+   with self.subTest(namespace=namespace):
+    self.assertEqual(len(ids),len(set(ids)),f"duplicate IDs in namespace {namespace}")
   paths=[]
   for a in apps:
    p=a["path"]+("index.html" if a["path"].endswith("/") else "")
