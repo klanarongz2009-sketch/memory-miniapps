@@ -4,16 +4,16 @@ Memory MiniApp catalog is a personal indie project by [klanarongz2009-sketch](ht
 
 ## In short
 
-- **One maintainer, limited access:** the project is run by one maintainer who is a boarding-school student. Access to devices and to this repository is limited and irregular.
+- **One maintainer, limited availability:** the project is run by one maintainer. Availability and access to project accounts may be limited and irregular.
 - **Slow or no replies:** issues, pull requests, Discussions, complaints, security reports, takedown requests and other urgent contacts may take days or longer to be read, and some may not be answered.
-- **May pause or disappear:** the repository and the catalog site may be paused, suspended or removed, including when the maintainer regains access and reviews it.
+- **May pause or disappear:** the repository and the catalog site may be paused, suspended or removed.
 - **Bots are not the maintainer:** the Discussion bots may answer first, but they cannot merge pull requests or make decisions.
 - **Free, as is:** the catalog and the apps are free and provided as is, without warranty of any kind.
 
 ## Maintainer availability and urgent reports
 
-- **Limited access:** while at school the maintainer often has no access to devices, the project's accounts or its contact channels. Access returns only when he is back.
-- **Urgent reports wait:** a complaint, security report, takedown request, platform report or any other urgent contact may wait until he is back. If something here affects you, open an issue anyway; it will be seen when he returns.
+- **Limited availability:** the maintainer's access to project accounts and contact channels may be limited and irregular.
+- **Urgent reports may be delayed:** a complaint, security report, takedown request, platform report or any other urgent contact may not be reviewed promptly. Open an issue to submit a report; review is not guaranteed.
 - **No guarantees:** there is no guaranteed response time, review time or uptime.
 
 ## Discussion bots
@@ -28,7 +28,7 @@ The bots may reply before the maintainer does. They cannot merge pull requests, 
 
 ## Why the project may pause or close
 
-- **Maintainer away:** updates, reviews and replies stop while the maintainer has no access.
+- **Maintainer unavailable:** updates, reviews and replies may pause when the maintainer's availability is limited.
 - **Closed without a stated reason:** the project may close without an explanation.
 - **A claim about content:** if there is a claim about any app or text here, the affected part, or the whole repository, may be taken down.
 - **A platform change:** a free service the project or its bots depend on (GitHub Pages, Zapia, Sesame, Wabi) may change, limit or stop.
