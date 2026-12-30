@@ -29,19 +29,8 @@ for(let i=1;i<=16;i++) {
   const blocked=makeAppContext(true);vm.runInContext(scriptOf(html),blocked.context);assert.match(blocked.elements.status.textContent,/will not be saved/);blocked.boxes[0].checked=true;blocked.boxes[0].handlers.change();assert.match(blocked.elements.status.textContent,/Not saved/);blocked.elements.reset.handlers.click();assert.equal(blocked.boxes[0].checked,false);assert.match(blocked.elements.status.textContent,/could not be cleared/);
 }
 console.log('PASS: all 16 apps: load, write, quota/blocked failures, reset failure, recovery, and reset success (mocked DOM/storage).');
-for(let i=1;i<=12;i++) {
+for(let i=1;i<=20;i++) {
   const file=path.join(root,'apps','wabi',`WB${String(i).padStart(3,'0')}.html`);
-  const html=fs.readFileSync(file,'utf8');const app=makeAppContext();vm.runInContext(scriptOf(html),app.context);
-  app.boxes[0].checked=true;app.boxes[0].handlers.change();app.elements.note.value='note';app.elements.note.handlers.input();
-  assert.ok(Object.values(app.memory)[0].includes('note'));assert.match(app.elements.status.textContent,/บันทึกในเบราว์เซอร์นี้แล้ว/);
-  app.state.writeBlocked=true;app.boxes[1].checked=true;app.boxes[1].handlers.change();assert.equal(app.boxes[1].checked,true);assert.match(app.elements.status.textContent,/ยังไม่บันทึก/);
-  app.state.removeBlocked=true;app.elements.reset.handlers.click();assert.ok(app.boxes.every(b=>!b.checked));assert.equal(app.elements.note.value,'');assert.match(app.elements.status.textContent,/ไม่สามารถล้างข้อมูลที่บันทึกไว้ได้/);assert.equal(Object.keys(app.memory).length,1);
-  app.state.writeBlocked=false;app.state.removeBlocked=false;app.boxes[0].checked=true;app.boxes[0].handlers.change();assert.match(app.elements.status.textContent,/บันทึกในเบราว์เซอร์นี้แล้ว/);app.elements.reset.handlers.click();assert.equal(Object.keys(app.memory).length,0);assert.match(app.elements.status.textContent,/ถูกลบออกจากเบราว์เซอร์นี้แล้ว/);
-  const blocked=makeAppContext(true);vm.runInContext(scriptOf(html),blocked.context);assert.match(blocked.elements.status.textContent,/จะไม่ถูกบันทึก/);blocked.boxes[0].checked=true;blocked.boxes[0].handlers.change();assert.match(blocked.elements.status.textContent,/ยังไม่บันทึก/);blocked.elements.reset.handlers.click();assert.equal(blocked.boxes[0].checked,false);assert.match(blocked.elements.status.textContent,/ไม่สามารถล้างข้อมูลที่บันทึกไว้ได้/);
-}
-console.log('PASS: all 12 Wabi apps: load, write, quota/blocked failures, reset failure, recovery, and reset success (mocked DOM/storage).');
-for(let i=13;i<=20;i++) {
-  const file=path.join(root,'apps','wabi','WB'+String(i).padStart(3,'0')+'.html');
   const html=fs.readFileSync(file,'utf8');const app=makeAppContext();vm.runInContext(scriptOf(html),app.context);
   app.boxes[0].checked=true;app.boxes[0].handlers.change();app.elements.note.value='note';app.elements.note.handlers.input();
   assert.ok(Object.values(app.memory)[0].includes('note'));assert.match(app.elements.status.textContent,/Saved in this browser/);
@@ -50,7 +39,8 @@ for(let i=13;i<=20;i++) {
   app.state.writeBlocked=false;app.state.removeBlocked=false;app.boxes[0].checked=true;app.boxes[0].handlers.change();assert.match(app.elements.status.textContent,/Saved in this browser/);app.elements.reset.handlers.click();assert.equal(Object.keys(app.memory).length,0);assert.match(app.elements.status.textContent,/saved data was removed/);
   const blocked=makeAppContext(true);vm.runInContext(scriptOf(html),blocked.context);assert.match(blocked.elements.status.textContent,/will not be saved/);blocked.boxes[0].checked=true;blocked.boxes[0].handlers.change();assert.match(blocked.elements.status.textContent,/Not saved/);blocked.elements.reset.handlers.click();assert.equal(blocked.boxes[0].checked,false);assert.match(blocked.elements.status.textContent,/could not be cleared/);
 }
-console.log('PASS: Wabi checklist apps WB013-WB020: storage, quota/blocked failures, reset failure, recovery, and reset success (mocked DOM/storage).');
+console.log('PASS: all 20 Wabi checklist apps: load, write, quota/blocked failures, reset failure, recovery, and reset success (mocked DOM/storage).');
+
 
 function makeFreshnessContext() {
   const ids=['memory-date','guidance-date','goals-date','export-date'];
@@ -88,7 +78,9 @@ async function catalogTest(fail) {
   if(fail==='zapia-apps.json'){assert.match(elems.stats.textContent,/zapia-apps.json/);assert.match(elems.list.innerHTML,/>M2<\/span>/);assert.doesNotMatch(elems.list.innerHTML,/>ZM001<\/span>/);}
   if(fail==='apps.json'){assert.match(elems.stats.textContent,/apps.json/);assert.match(elems.list.innerHTML,/>ZM001<\/span>/);assert.doesNotMatch(elems.list.innerHTML,/>M2<\/span>/);}
   if(fail==='wabi-apps.json'){assert.match(elems.stats.textContent,/wabi-apps.json/);assert.match(elems.list.innerHTML,/>ZM001<\/span>/);assert.doesNotMatch(elems.list.innerHTML,/>WB001<\/span>/);}
-  if(fail==='daypod-apps.json'){assert.match(elems.stats.textContent,/daypod-apps.json/);assert.doesNotMatch(elems.list.innerHTML,/>DP001<\/span>/);assert.match(elems.list.innerHTML,/>WB001<\/span>/);}\n  if(fail==='chatgpt-apps.json'){assert.match(elems.stats.textContent,/chatgpt-apps.json/);assert.doesNotMatch(elems.list.innerHTML,/>CG001<\/span>/);assert.match(elems.list.innerHTML,/>DP001<\/span>/);}\n  if(fail==='none'){assert.match(elems.list.innerHTML,/>ZM001<\/span>/);assert.match(elems.list.innerHTML,/>WB001<\/span>/);assert.match(elems.list.innerHTML,/>DP001<\/span>/);assert.match(elems.list.innerHTML,/>CG001<\/span>/);assert.match(elems.list.innerHTML,/>M2<\/span>/);}
+  if(fail==='daypod-apps.json'){assert.match(elems.stats.textContent,/daypod-apps.json/);assert.doesNotMatch(elems.list.innerHTML,/>DP001<\/span>/);assert.match(elems.list.innerHTML,/>WB001<\/span>/);}
+  if(fail==='chatgpt-apps.json'){assert.match(elems.stats.textContent,/chatgpt-apps.json/);assert.doesNotMatch(elems.list.innerHTML,/>CG001<\/span>/);assert.match(elems.list.innerHTML,/>DP001<\/span>/);}
+  if(fail==='none'){assert.match(elems.list.innerHTML,/>ZM001<\/span>/);assert.match(elems.list.innerHTML,/>WB001<\/span>/);assert.match(elems.list.innerHTML,/>DP001<\/span>/);assert.match(elems.list.innerHTML,/>CG001<\/span>/);assert.match(elems.list.innerHTML,/>M2<\/span>/);}
   if(fail!=='apps.json'){const a=elems.list.innerHTML.indexOf('>M2</span>'),b=elems.list.innerHTML.indexOf('>M10</span>');assert.ok(a>=0 && b>a,'M2 must appear before M10 for equal dates');}
 }
 (async()=>{for(const fail of ['none','apps.json','zapia-apps.json','wabi-apps.json','daypod-apps.json','chatgpt-apps.json','all'])await catalogTest(fail);console.log('PASS: catalog all five sources, each manifest HTTP 404 separately, all-manifest failure, and equal-date M2 before M10 (mocked DOM/fetch).')})().catch(e=>{console.error(e);process.exitCode=1});
