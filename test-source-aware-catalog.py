@@ -1,6 +1,26 @@
 import json, pathlib, re, unittest
 ROOT=pathlib.Path(__file__).parent
 class SourceAwareCatalogTests(unittest.TestCase):
+ def test_all_source_manifests_have_unique_ids_and_exact_file_coverage(self):
+  names=["apps.json","zapia-apps.json","wabi-apps.json","daypod-apps.json","chatgpt-apps.json"]
+  apps=[]
+  for name in names:
+   d=json.loads((ROOT/name).read_text())
+   entries=d["apps"]
+   declared=d.get("count",d.get("memory_count"))
+   self.assertEqual(declared,len(entries),name)
+   apps.extend(entries)
+  self.assertEqual(len(apps),259)
+  ids=[a["id"] for a in apps]
+  self.assertEqual(len(ids),len(set(ids)))
+  paths=[]
+  for a in apps:
+   p=a["path"]+("index.html" if a["path"].endswith("/") else "")
+   paths.append(p)
+   self.assertTrue((ROOT/p).is_file(),p)
+  self.assertEqual(len(paths),len(set(paths)))
+  actual={str(p.relative_to(ROOT)) for p in (ROOT/"apps").rglob("*.html")}
+  self.assertEqual(actual,set(paths))
  def test_zapia_manifest_namespace_and_routes(self):
   d=json.loads((ROOT/"zapia-apps.json").read_text())
   self.assertEqual(d["source_id_namespace"],"zapia-own-memory")
@@ -74,6 +94,24 @@ class SourceAwareCatalogTests(unittest.TestCase):
   self.assertTrue(wabi_ids.isdisjoint(base_ids)); self.assertTrue(wabi_ids.isdisjoint(zapia_ids))
   self.assertFalse(any(a.get("source")==d["source_id_namespace"] for a in base["apps"]))
   ui=(ROOT/"index.html").read_text(); self.assertIn("wabi-own-memory",ui)
+ def test_wabi_wb021_freshness_checker_metadata_and_controls(self):
+  h=(ROOT/"apps/wabi/WB021.html").read_text()
+  self.assertIn('<html lang="en">',h)
+  self.assertIn('<meta name="miniapp:id" content="WB021">',h)
+  self.assertIn('<meta name="miniapp:source" content="wabi-own-memory">',h)
+  self.assertIn('<meta name="miniapp:source-id" content="WB021">',h)
+  m=re.search(r'<script type="application/json" id="memory-metadata">\\s*(.*?)\\s*</script>',h,re.S)
+  self.assertIsNotNone(m)
+  metadata=json.loads(m.group(1))
+  self.assertEqual((metadata["id"],metadata["ai"],metadata["type"]),("WB021","wabi","RULE"))
+  for field in ["memory-date","guidance-date","goals-date","export-date"]:
+   self.assertIn('id="'+field+'"',h)
+  self.assertIn('id="checker"',h)
+  self.assertIn('id="clear"',h)
+  for state in ["Incomplete.","Stale.","Ambiguous.","Fresh."]:
+   self.assertIn(state,h)
+  self.assertIn("localStorage.setItem(key,JSON.stringify(out))",h)
+  self.assertIn("localStorage.removeItem(key)",h)
  def test_wabi_storage_failure_is_visible_and_reset_clears_ui_first(self):
   for i in range(1,21):
    h=(ROOT/f"apps/wabi/WB{i:03}.html").read_text()
