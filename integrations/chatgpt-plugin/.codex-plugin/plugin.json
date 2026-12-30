@@ -15,7 +15,7 @@
     "shortDescription": "Memory apps with GitHub tools"
   },
   "name": "memory-miniapps",
-  "version": "0.2.0",
+  "version": "0.2.2",
   "description": "Build and manage privacy-reviewed Memory MiniApps using an AI's own available memory and the connected GitHub Connector, with source integrity, validation, and approval-gated publishing.",
   "keywords": [],
   "skills": "./skills"
