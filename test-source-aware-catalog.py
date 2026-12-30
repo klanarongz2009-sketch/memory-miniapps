@@ -100,7 +100,7 @@ class SourceAwareCatalogTests(unittest.TestCase):
   self.assertIn('<meta name="miniapp:id" content="WB021">',h)
   self.assertIn('<meta name="miniapp:source" content="wabi-own-memory">',h)
   self.assertIn('<meta name="miniapp:source-id" content="WB021">',h)
-  m=re.search(r'<script type="application/json" id="memory-metadata">\\s*(.*?)\\s*</script>',h,re.S)
+  m=re.search(r'<script type="application/json" id="memory-metadata">\s*(.*?)\s*</script>',h,re.S)
   self.assertIsNotNone(m)
   metadata=json.loads(m.group(1))
   self.assertEqual((metadata["id"],metadata["ai"],metadata["type"]),("WB021","wabi","RULE"))
