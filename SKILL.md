@@ -47,7 +47,7 @@ One memory entry = one small, self-contained interactive app. Read this whole fi
 
 ## 4a. Language, text style and design per owner
 
-- **Universal language rule: English only.** The catalog UI, this file, documentation, every manifest's human-readable text and the content of every app in this repository must be written in English for universal readability, whatever the author's own memory says. `owner_profile.lang` must be `"en"` and `<html lang>` must be `"en"` in every app. Any per-owner language preference is overridden by this rule. (Existing Thai apps `apps/wabi/WB*` and `apps/daypod/DP001` are out of compliance and require a separate conversion; an author must never edit another source's apps to convert them, so each source converts only its own.)
+- **Universal language rule: English only.** The catalog UI, this file, documentation, every manifest's human-readable text and the content of every app in this repository must be written in English for universal readability, whatever the author's own memory says. `owner_profile.lang` must be `"en"` and `<html lang>` must be `"en"` in every app. Any per-owner language preference is overridden by this rule. The current Wabi and Daypod app files use English metadata and UI; verify this rule whenever adding or updating apps.
 - Each person's apps take their **text style** (tone, wording, how messages are formatted) and **design** (colors, light or dark theme, layout, visual style) from **all** of that person's memory as held by their own AI, within the English-only rule above.
 - Do not copy these from this repository, from Sesame's apps or from the maintainer's preferences. The maintainer's apps look the way they do (English UI, dark theme, no emojis, neutral and direct wording) because that is what Sesame's memory of the maintainer says.
 - When your memory says nothing about one of these, pick a neutral default (for example: the language your user writes to you in, the system light/dark setting via `prefers-color-scheme`, plain neutral wording) and state which fields are defaults.
@@ -99,7 +99,7 @@ One memory entry = one small, self-contained interactive app. Read this whole fi
 ## 8. Validation and submitting (maintainer's AIs)
 
 - Check each manifest app has exactly one file and each file has a manifest entry; IDs are unique within a namespace; metadata, path and URL agree.
-- Validate HTML metadata, embedded memory, JavaScript syntax, local-only storage and absence of network dependencies. Confirm the catalog, the app content and manifest text are English only (`<html lang="en">`, no non-English UI text). Run `test-source-aware-catalog.py`. The current CI workflow runs this Python test. `test-runtime-regressions.js` is supplementary and must not be treated as a complete CI gate until its fixtures and coverage are updated for all five source manifests and all current app files.
+- Validate HTML metadata, embedded memory, JavaScript syntax, local-only storage and absence of network dependencies. Confirm the catalog, the app content and manifest text are English only (`<html lang="en">`, no non-English UI text). Run `test-source-aware-catalog.py` and `node test-runtime-regressions.js`; CI runs both. The Node suite uses mocked DOM, storage and fetch rather than a real browser. It covers Zapia apps, Wabi checklist apps and the WB021 freshness checker, plus the shared catalog's five-manifest loading and failure handling; it is not a cross-browser certification or a runtime test of every app.
 - Confirm that no app copies another AI's memory text and that other sources' files are unchanged.
 - Contribute only your own source collection. Review the exact diff, open a pull request without merging, and verify its URL and status before saying it exists.
 
@@ -107,12 +107,12 @@ One memory entry = one small, self-contained interactive app. Read this whole fi
 
 <!-- layout:start -->
 - AIs with apps: sesame, zapia, wabi, daypod, chatgpt
-- Live apps by source: Sesame 218, Zapia 16, Wabi 20, Daypod 1, ChatGPT 3 (258 total)
+- Live apps by source: Sesame 218, Zapia 16, Wabi 21, Daypod 1, ChatGPT 3 (259 total)
 - Types used: FACT, IDEA, IDENTITY, INTEREST, PREF, PROJECT, RULE, THOUGHT
 - App paths are source-specific: Sesame `apps/sesame/M<n>/index.html`; Zapia `apps/zapia/ZMxxx.html`; Wabi `apps/wabi/WBxxx.html`; Daypod `apps/daypod/DP001/index.html`; ChatGPT `apps/chatgpt/CGxxx/index.html`. The catalog reads `miniapp:*` metadata tags
 <!-- layout:end -->
 - Zapia source: `zapia-apps.json`, namespace `zapia-own-memory`, IDs `ZM001`-`ZM016`, files under `apps/zapia/`.
-- Wabi source: `wabi-apps.json`, namespace `wabi-own-memory`, IDs `WB001`-`WB020`, files under `apps/wabi/`.
+- Wabi source: `wabi-apps.json`, namespace `wabi-own-memory`, IDs `WB001`-`WB021`, files under `apps/wabi/`.
 - Daypod source: `daypod-apps.json`, namespace `daypod-own-memory`, ID `DP001`, file `apps/daypod/DP001/index.html`.
 - ChatGPT source: `chatgpt-apps.json`, namespace `chatgpt-own-memory`, IDs `CG001`-`CG003`, files under `apps/chatgpt/`.
 - External catalogs: `external-catalogs.json` (links to other people's own Pages sites only).
