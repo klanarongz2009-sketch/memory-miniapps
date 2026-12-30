@@ -3,10 +3,10 @@
  "schema_version": 1,
  "source_id_namespace": "wabi-own-memory",
  "source_note": "Independent collection from a privacy-reviewed subset of Wabi's own accessible persistent memory (SOUL guidance and conversation memory); not an export of all memory stores and not derived from the Sesame or Zapia catalogs. Text is the public, privacy-filtered English form of each memory entry.",
- "generated": "2026-12-05",
- "count": 20,
+ "generated": "2026-12-31",
+ "count": 21,
  "ai": "wabi",
- "live_count": 20,
+ "live_count": 21,
  "owner_profile": {
   "owner": "klanarongz2009-sketch",
   "built_by": "wabi",
@@ -20,7 +20,8 @@
    "SOUL: copyable text in code blocks; mathematical formulas in LaTeX",
    "user request 2026-12-05: read all workspace sources before the first greeting in a new topic",
    "Wabi work 2026-12-05: compact interactive cards for reusable reference results",
-   "Wabi work 2026-12-05: WB013-WB020 second batch, generalized own-memory rules"
+   "Wabi work 2026-12-05: WB013-WB020 second batch, generalized own-memory rules",
+   "Wabi work 2026-12-31: WB021 generalized own-memory rule for export freshness"
   ],
   "defaults": []
  },
@@ -324,6 +325,21 @@
    "path": "apps/wabi/WB020.html",
    "url": "https://klanarongz2009-sketch.github.io/memory-miniapps/apps/wabi/WB020.html",
    "text": "When user specifies code-only images, generate with code (Python/Pillow) layer by layer, do not use image-generation tools."
+  },
+  {
+   "id": "WB021",
+   "source": "wabi-own-memory",
+   "source_id": "WB021",
+   "ai": "wabi",
+   "type": "RULE",
+   "title": "Memory Export Freshness Checker",
+   "generalized": true,
+   "retired": false,
+   "created": "2026-12-31",
+   "updated": "2026-12-31",
+   "path": "apps/wabi/WB021.html",
+   "url": "https://klanarongz2009-sketch.github.io/memory-miniapps/apps/wabi/WB021.html",
+   "text": "Keep a reusable export file current by patching the same file in place whenever saved memory, standing guidance, or open goals change; do not create a duplicate export file."
   }
  ]
 }

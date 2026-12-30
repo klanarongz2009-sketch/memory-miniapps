@@ -51,11 +51,11 @@ class SourceAwareCatalogTests(unittest.TestCase):
  def test_wabi_manifest_namespace_and_routes(self):
   d=json.loads((ROOT/"wabi-apps.json").read_text())
   self.assertEqual(d["source_id_namespace"],"wabi-own-memory")
-  self.assertEqual(d["count"],20); self.assertEqual(len(d["apps"]),20)
-  self.assertEqual(d["ai"],"wabi"); self.assertEqual(d["live_count"],20)
+  self.assertEqual(d["count"],21); self.assertEqual(len(d["apps"]),21)
+  self.assertEqual(d["ai"],"wabi"); self.assertEqual(d["live_count"],21)
   self.assertEqual(d["owner_profile"]["built_by"],"wabi"); self.assertEqual(d["owner_profile"]["lang"],"en")
   ids=[a["id"] for a in d["apps"]]; self.assertEqual(len(ids),len(set(ids)))
-  self.assertEqual(ids,[f"WB{i:03d}" for i in range(1,21)])
+  self.assertEqual(ids,[f"WB{i:03d}" for i in range(1,22)])
   for a in d["apps"]:
    self.assertEqual(a["source"],d["source_id_namespace"]); self.assertEqual(a["source_id"],a["id"])
    self.assertEqual(a["ai"],"wabi"); self.assertTrue(a["generalized"]); self.assertFalse(a["retired"])
