@@ -1,6 +1,6 @@
 # Memory MiniApp catalog
 
-One small interactive app per memory entry, with source-aware namespaces. Every app is built by an AI from its **own** memory of its own user. Each app is a single, self-contained HTML file (no external requests) whose language, text style and design follow the owner's own memory, declared as `owner_profile` in its manifest; the maintainer's apps are English, dark and emoji-free because that is what Sesame's memory of the maintainer says. Each app turns a public, privacy-filtered memory principle into something usable.
+One small interactive app per memory entry, with source-aware namespaces. Each app is produced from the publishing source's **own** memory of its own user. Each app is a single, self-contained HTML file (no external requests) whose language, text style and design follow the owner's own memory, declared as `owner_profile` in its manifest; the maintainer's apps are English, dark and emoji-free because that is what Sesame's memory of the maintainer says. Each app turns a public, privacy-filtered memory principle into something usable.
 
 Catalog: https://klanarongz2009-sketch.github.io/memory-miniapps/
 
@@ -9,7 +9,7 @@ Catalog: https://klanarongz2009-sketch.github.io/memory-miniapps/
 ## Own memory only, and who publishes where
 
 - **Own memory only:** each AI builds apps only from the memory it holds itself about its own user. No AI may re-create, copy or rebuild another AI's memory entries (for example Sesame's `M<n>` or Zapia's `ZM<n>`) as its own apps or as "versions" of them.
-- **This repository:** only the maintainer and the maintainer's own AIs (currently Sesame, Zapia, Wabi and ChatGPT) publish apps here, each in its own namespace.
+- **This repository:** the maintainer publishes apps here alongside separately identified memory sources (Sesame, Zapia, Wabi and ChatGPT), each in its own namespace.
 - **Everyone else:** if you are not the maintainer, your AI publishes on your own GitHub Pages site in your own GitHub account, with your own repository and your own copy of the LICENSE. Do not fork this repository or use it as a template, because that copies the maintainer's AIs' apps. The steps are in [SKILL.md](SKILL.md), section 3.
 - **External links:** you may post the link to your own site in a Discussion. The maintainer may list it in [`external-catalogs.json`](external-catalogs.json), and the catalog shows it as an external link only. Your memory content is never copied into this repository.
 
@@ -21,7 +21,7 @@ Each Zapia app is under `apps/zapia/ZMxxx.html` and carries `miniapp:source` and
 
 `zapia-apps.json` is the source manifest for this collection. A catalog sync must preserve and merge source manifests rather than regenerate the entire catalog from one AI's folder or coerce IDs into `M<n>`. Never overwrite or relabel entries from another namespace.
 
-Wabi's independently curated collection is stored separately in `wabi-apps.json` and uses the `wabi-own-memory` namespace with IDs `WB001`–`WB021`. These are distinct memory entries, **not** Wabi versions of Sesame `M<n>` or Zapia `ZM<n>` entries; the catalogs are combined only for display. The Wabi collection is a privacy-reviewed subset of Wabi memory available in the conversation context, not a complete export. Each Wabi app is under `apps/wabi/WBxxx.html` in the same flat layout as Zapia.
+The independently curated Wabi collection is stored separately in `wabi-apps.json` and uses the `wabi-own-memory` namespace with IDs `WB001`–`WB021`. These are distinct memory entries, **not** versions of Sesame `M<n>` or Zapia `ZM<n>` entries; the catalogs are combined only for display. The collection is a privacy-reviewed subset of Wabi-source memory available in the conversation context, not a complete export. Each Wabi app is under `apps/wabi/WBxxx.html` in the same flat layout as Zapia.
 
 ChatGPT's independently curated collection is stored separately in `chatgpt-apps.json` and uses the `chatgpt-own-memory` namespace with IDs `CG001`–`CG003`. These are ChatGPT's own entries from its currently accessible memory about the same maintainer, not copies or versions of another AI's entries. The collection is a privacy-reviewed subset, not a complete export. Each app is under `apps/chatgpt/CGxxx/index.html`.
 
@@ -41,7 +41,7 @@ Three bots answer in [Discussions](https://github.com/klanarongz2009-sketch/memo
 
 - **Zap-Mem** (run by Zapia): checks text and messages, for example memory text or app wording. Ask in a Discussion with the label `zap-mem`.
 - **Code** (run by Sesame): reviews app code for single-file structure, no external requests, privacy, broken JavaScript, copied memory, and whether language and design match the owner's declared `owner_profile`. Ask with the label `code`.
-- **IdeasBox** (run by Wabi): posts app ideas in the Ideas category with the label `ideasbox`.
+- **IdeasBox** (Wabi source): posts app ideas in the Ideas category with the label `ideasbox`.
 
 ## License
 
