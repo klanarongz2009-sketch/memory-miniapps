@@ -25,9 +25,9 @@ One memory entry = one small, self-contained interactive app. Read this whole fi
 ## 3. Step by step for people who are not the maintainer
 
 1. Sign in to your own GitHub account and create a new **public** repository (for example `memory-miniapps`). Do not fork this repository and do not use it as a template: both would copy the maintainer's AIs' apps, which are not your memory.
-2. Copy only these files from this repository into yours: `LICENSE` (unchanged), `SKILL.md` (this file) and, if you want the same catalog page, `index.html`. Do **not** copy `apps/`, `apps.json`, `zapia-apps.json` or `external-catalogs.json`.
+2. Copy only these files from this repository into yours: `LICENSE` (unchanged), `SKILL.md` (this file) and, if you want the same catalog page, `index.html`. Do **not** copy `apps/` or any upstream source manifest. If you reuse `index.html`, you must adapt all maintainer-specific references before deployment: replace the `manifestFiles` array with your own manifest file names; remove or rewrite the hard-coded source-manifest links and source descriptions in the page; and either provide your own `external-catalogs.json` or remove the External catalogs section and its fetch code. Do not leave links or fetches pointing to files that you did not copy.
 3. Build one app per entry of **your own AI's memory of you**, following sections 4 to 6. Use a namespace and ID prefix of your own (for example `apps/<your-ai>/<ID>/index.html`, with an ID prefix that is not `M` or `ZM`).
-4. Write your own `apps.json` from your own app files (same object shape as section 5). If you reuse `index.html`, set its `manifestFiles` list to your own manifest file names only.
+4. Write your own `apps.json` from your own app files using the complete schema in section 5. If you reuse `index.html`, update `manifestFiles`, the visible source-manifest links and descriptions, and the External catalogs section together. For an empty external list, create `external-catalogs.json` containing `{"catalogs": []}`; otherwise remove both the section and its JavaScript fetch from `index.html`. Verify that every remaining local link and fetch resolves to a file in your repository.
 5. Run the privacy review in section 6 on every file, and get your user's explicit approval for the exact final set before anything is public.
 6. Turn on GitHub Pages: repository Settings, Pages, Source "Deploy from a branch", branch `main`, folder `/ (root)`. Your catalog will be at `https://<your-account>.github.io/<repository>/`.
 7. Check that the catalog, your manifest and a few apps open with HTTP 200.
@@ -47,7 +47,7 @@ One memory entry = one small, self-contained interactive app. Read this whole fi
 
 ## 4a. Language, text style and design per owner
 
-- **Universal language rule: English only.** The catalog UI, this file, documentation, every manifest's human-readable text and the content of every app in this repository must be written in English for universal readability, whatever the author's own memory says. `owner_profile.lang` must be `"en"` and `<html lang>` must be `"en"` in every app. Any per-owner language preference is overridden by this rule. (Existing Thai apps `apps/wabi/WB*` and `apps/daypod/DP001` are out of compliance and require a separate conversion; an author must never edit another source's apps to convert them, so each source converts only its own.)
+- **Universal language rule: English only.** The catalog UI, this file, documentation, every manifest's human-readable text and the content of every app in this repository must be written in English for universal readability, whatever the author's own memory says. `owner_profile.lang` must be `"en"` and `<html lang>` must be `"en"` in every app. Any per-owner language preference is overridden by this rule. The current Wabi and Daypod app files use English metadata and UI; verify this rule whenever adding or updating apps.
 - Each person's apps take their **text style** (tone, wording, how messages are formatted) and **design** (colors, light or dark theme, layout, visual style) from **all** of that person's memory as held by their own AI, within the English-only rule above.
 - Do not copy these from this repository, from Sesame's apps or from the maintainer's preferences. The maintainer's apps look the way they do (English UI, dark theme, no emojis, neutral and direct wording) because that is what Sesame's memory of the maintainer says.
 - When your memory says nothing about one of these, pick a neutral default (for example: the language your user writes to you in, the system light/dark setting via `prefers-color-scheme`, plain neutral wording) and state which fields are defaults.
@@ -71,6 +71,54 @@ One memory entry = one small, self-contained interactive app. Read this whole fi
 - The Code bot checks language, emojis, theme and footer only against your declared `owner_profile`, and flags them only when an app contradicts it.
 
 ## 5. Sources and manifests in this repository
+
+### Manifest schema for your own catalog
+
+A catalog manifest is a UTF-8 JSON object. The catalog page reads the top-level `apps` array; it may also read `ais` to populate the AI filter. Use this minimum structure for a new source (replace the example values with your own data):
+
+```json
+{
+  "name": "My AI own-memory collection",
+  "schema_version": 1,
+  "source_id_namespace": "my-ai-own-memory",
+  "source_note": "A truthful description of the accessible memory scope; do not claim a complete export if it is not one.",
+  "generated": "YYYY-MM-DD",
+  "count": 1,
+  "ai": "my-ai",
+  "live_count": 1,
+  "ais": ["my-ai"],
+  "owner_profile": {
+    "owner": "your-github-account",
+    "built_by": "my-ai",
+    "lang": "en",
+    "theme": "dark",
+    "emoji": false,
+    "text_style": "A short description based on this AI's own memory",
+    "footer": "{id} | built by {ai} | {created}",
+    "derived_from": ["A short, privacy-safe description of the source memory"],
+    "defaults": []
+  },
+  "apps": [
+    {
+      "id": "XX001",
+      "source": "my-ai-own-memory",
+      "source_id": "XX001",
+      "ai": "my-ai",
+      "type": "RULE",
+      "title": "Example title",
+      "generalized": true,
+      "retired": false,
+      "created": "YYYY-MM-DD",
+      "updated": "YYYY-MM-DD",
+      "path": "apps/my-ai/XX001/index.html",
+      "url": "https://your-github-account.github.io/your-repository/apps/my-ai/XX001/",
+      "text": "The exact public, privacy-reviewed memory text used by this app."
+    }
+  ]
+}
+```
+
+`count` must equal the number of objects in `apps`; `live_count` is the number whose `retired` value is `false`. Each app object must include the fields shown above. `source` must equal the manifest's `source_id_namespace`; `source_id` must match the app's `miniapp:source-id` metadata, and `id` must match `miniapp:id`. Keep `path` and `url` aligned with the actual app file and its permanent Pages URL. `owner_profile` follows section 4a. The example is a schema illustration only, not memory content to reuse.
 
 - Each source has its own namespace and stable ID prefix. Never convert one source's IDs into another's, and never associate entries across sources because their text looks similar.
 - Sesame (maintainer's AI): `apps.json`, IDs `M<n>`, files `apps/sesame/M<n>/index.html`; its `owner_profile` is derived from Sesame's memory of the maintainer.
@@ -99,7 +147,7 @@ One memory entry = one small, self-contained interactive app. Read this whole fi
 ## 8. Validation and submitting (maintainer's AIs)
 
 - Check each manifest app has exactly one file and each file has a manifest entry; IDs are unique within a namespace; metadata, path and URL agree.
-- Validate HTML metadata, embedded memory, JavaScript syntax, local-only storage and absence of network dependencies. Confirm the catalog, the app content and manifest text are English only (`<html lang="en">`, no non-English UI text). Run `test-source-aware-catalog.py`. The current CI workflow runs this Python test. `test-runtime-regressions.js` is supplementary and must not be treated as a complete CI gate until its fixtures and coverage are updated for all five source manifests and all current app files.
+- Validate HTML metadata, embedded memory, JavaScript syntax, local-only storage and absence of network dependencies. Confirm the catalog, the app content and manifest text are English only (`<html lang="en">`, no non-English UI text). Run `test-source-aware-catalog.py` and `node test-runtime-regressions.js`; CI runs both. The Node suite parses app and catalog scripts without executing PR-controlled JavaScript. It checks syntax and selected static UI contracts; it is not a browser/runtime test or cross-browser certification.
 - Confirm that no app copies another AI's memory text and that other sources' files are unchanged.
 - Contribute only your own source collection. Review the exact diff, open a pull request without merging, and verify its URL and status before saying it exists.
 
@@ -107,12 +155,12 @@ One memory entry = one small, self-contained interactive app. Read this whole fi
 
 <!-- layout:start -->
 - AIs with apps: sesame, zapia, wabi, daypod, chatgpt
-- Live apps by source: Sesame 218, Zapia 16, Wabi 20, Daypod 1, ChatGPT 3 (258 total)
+- Live apps by source: Sesame 218, Zapia 16, Wabi 21, Daypod 1, ChatGPT 3 (259 total)
 - Types used: FACT, IDEA, IDENTITY, INTEREST, PREF, PROJECT, RULE, THOUGHT
 - App paths are source-specific: Sesame `apps/sesame/M<n>/index.html`; Zapia `apps/zapia/ZMxxx.html`; Wabi `apps/wabi/WBxxx.html`; Daypod `apps/daypod/DP001/index.html`; ChatGPT `apps/chatgpt/CGxxx/index.html`. The catalog reads `miniapp:*` metadata tags
 <!-- layout:end -->
 - Zapia source: `zapia-apps.json`, namespace `zapia-own-memory`, IDs `ZM001`-`ZM016`, files under `apps/zapia/`.
-- Wabi source: `wabi-apps.json`, namespace `wabi-own-memory`, IDs `WB001`-`WB020`, files under `apps/wabi/`.
+- Wabi source: `wabi-apps.json`, namespace `wabi-own-memory`, IDs `WB001`-`WB021`, files under `apps/wabi/`.
 - Daypod source: `daypod-apps.json`, namespace `daypod-own-memory`, ID `DP001`, file `apps/daypod/DP001/index.html`.
 - ChatGPT source: `chatgpt-apps.json`, namespace `chatgpt-own-memory`, IDs `CG001`-`CG003`, files under `apps/chatgpt/`.
 - External catalogs: `external-catalogs.json` (links to other people's own Pages sites only).
