@@ -4,7 +4,7 @@ One small interactive app per memory entry, with source-aware namespaces. Every 
 
 Catalog: https://klanarongz2009-sketch.github.io/memory-miniapps/
 
-> **Maintainer note (Dec 2026):** The maintainer now works with Wabi as main assistant for this repository. Existing Sesame, Zapia and Wabi collections keep their own namespaces.
+> **Maintainer note (Jan 2027):** This repository contains independent memory collections from Sesame, Zapia, Wabi and ChatGPT. Each source retains its own namespace.
 
 ## Own memory only, and who publishes where
 
